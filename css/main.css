@@ -133,7 +133,8 @@
 
 /* ===== 섹션 3 : 시그니처 메뉴 (번호가 붙은 카드 그리드) ===== */
 .menu {
-  padding: 40px 0 120px;
+  padding: 100px 0 120px;
+  background-color: var(--bg-sub); /* 앞뒤 섹션과 배경색을 달리해 경계를 보이게 한다 */
 }
 
 .menu-list {
@@ -220,7 +221,7 @@
 /* ===== 섹션 4 : 오늘의 추천 (큰 글자 위에 빵 사진을 겹친 배치) ===== */
 .pick {
   overflow: hidden;
-  padding: 40px 0 120px;
+  padding: 100px 0 120px;
 }
 
 .pick-stage {
@@ -398,6 +399,8 @@
   }
 
   .story,
+  .menu,
+  .pick,
   .review,
   .store {
     padding: 96px 0;
@@ -481,6 +484,8 @@
   }
 
   .story,
+  .menu,
+  .pick,
   .review,
   .store {
     padding: 72px 0;
@@ -499,17 +504,9 @@
     font-size: 32px;
   }
 
-  .menu {
-    padding: 24px 0 72px;
-  }
-
   /* 메뉴 카드 2열 → 1열 */
   .menu-list {
     grid-template-columns: 1fr;
-  }
-
-  .pick {
-    padding: 24px 0 72px;
   }
 
   .pick-stage {
