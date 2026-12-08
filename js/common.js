@@ -39,3 +39,27 @@ function toggleDarkMode() {
 }
 
 darkToggle.addEventListener('click', toggleDarkMode);
+
+// ===== 모달 (두 페이지 공통) =====
+// 모달 열기 : show 클래스를 넣으면 CSS에서 화면에 보이게 된다
+function openModal(modal) {
+  modal.classList.add('show');
+}
+
+// 모달 닫기 : show 클래스를 빼면 다시 숨겨진다
+function closeModal(modal) {
+  modal.classList.remove('show');
+}
+
+// 닫기(X) 버튼, 확인 버튼, 어두운 배경을 누르면 모달을 닫는다
+const modals = document.querySelectorAll('.modal');
+
+modals.forEach(function (modal) {
+  modal.addEventListener('click', function (event) {
+    const target = event.target;
+
+    if (target === modal || target.classList.contains('modal-close') || target.classList.contains('modal-ok')) {
+      closeModal(modal);
+    }
+  });
+});
