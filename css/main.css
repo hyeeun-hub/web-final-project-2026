@@ -230,3 +230,117 @@
   border-radius: 20px;
   object-fit: cover;
 }
+
+/* ===== 반응형 : 태블릿 (1024px 이하) ===== */
+@media (max-width: 1024px) {
+  .hero {
+    height: 560px;
+  }
+
+  .hero-title {
+    font-size: 46px;
+  }
+
+  .story,
+  .menu,
+  .review,
+  .store {
+    padding: 96px 0;
+  }
+
+  .story-img {
+    margin-right: 40px;
+  }
+
+  .story-img img {
+    height: 400px;
+  }
+
+  /* 메뉴 카드 3열 → 2열 */
+  .menu-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .store-text {
+    margin-right: 40px;
+  }
+
+  .store-img img {
+    height: 360px;
+  }
+}
+
+/* ===== 반응형 : 모바일 (767px 이하) ===== */
+@media (max-width: 767px) {
+  .hero {
+    height: 480px;
+  }
+
+  .hero-title {
+    font-size: 36px;
+  }
+
+  .hero-text {
+    font-size: 16px;
+  }
+
+  .story,
+  .menu,
+  .review,
+  .store {
+    padding: 72px 0;
+  }
+
+  /* 이미지 + 글 좌우 배치 → 위아래 배치 */
+  .story-inner,
+  .store-inner {
+    flex-direction: column;
+  }
+
+  .story-img,
+  .story-text,
+  .store-text,
+  .store-img {
+    width: 100%;
+    margin-right: 0;
+  }
+
+  .story-img {
+    margin-bottom: 32px;
+  }
+
+  .story-img img {
+    height: 280px;
+  }
+
+  .story-point li {
+    margin-right: 8px;
+    padding: 16px 8px;
+    font-size: 13px;
+  }
+
+  .story-point strong {
+    font-size: 20px;
+  }
+
+  /* 메뉴 카드 2열 → 1열 */
+  .menu-list {
+    grid-template-columns: 1fr;
+  }
+
+  .review-item {
+    padding: 32px 24px;
+  }
+
+  .review-text {
+    font-size: 17px;
+  }
+
+  .store-text {
+    margin-bottom: 40px;
+  }
+
+  .store-img img {
+    height: 260px;
+  }
+}

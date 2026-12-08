@@ -223,3 +223,118 @@ body {
   font-weight: 700;
   color: var(--point);
 }
+
+/* ===== 반응형 : 태블릿 (1024px 이하) ===== */
+@media (max-width: 1024px) {
+  .section-title {
+    font-size: 32px;
+  }
+
+  .gnb-list li {
+    margin-left: 18px;
+  }
+}
+
+/* ===== 반응형 : 모바일 (767px 이하) ===== */
+@media (max-width: 767px) {
+  .inner {
+    padding: 0 20px;
+  }
+
+  .section-title {
+    font-size: 26px;
+  }
+
+  .header-inner {
+    height: 64px;
+  }
+
+  .logo {
+    font-size: 20px;
+  }
+
+  /* GNB를 숨기고 햄버거 버튼을 누르면 아래로 펼쳐지게 한다 */
+  .gnb {
+    display: none;
+    position: absolute;
+    top: 64px;
+    left: 0;
+    width: 100%;
+    border-bottom: 1px solid var(--border);
+    background-color: var(--bg);
+  }
+
+  .gnb.open {
+    display: block;
+  }
+
+  .gnb-list {
+    flex-direction: column;
+    padding: 12px 0 20px;
+  }
+
+  .gnb-list li {
+    width: 100%;
+    margin-left: 0;
+    text-align: center;
+  }
+
+  .gnb-list a {
+    display: block;
+    padding: 12px 0;
+  }
+
+  .gnb-list .gnb-contact {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 8px 24px;
+  }
+
+  .dark-toggle {
+    width: 36px;
+    height: 36px;
+    font-size: 16px;
+  }
+
+  /* 햄버거 버튼 (줄 3개) */
+  .menu-btn {
+    display: block;
+    width: 36px;
+    height: 36px;
+    margin-left: 12px;
+    padding: 8px 6px;
+  }
+
+  .menu-btn span {
+    display: block;
+    height: 2px;
+    margin-bottom: 6px;
+    background-color: var(--text);
+    transition: transform 0.3s, opacity 0.3s;
+  }
+
+  .menu-btn span:last-child {
+    margin-bottom: 0;
+  }
+
+  /* 메뉴가 열리면 줄 3개를 X 모양으로 바꾼다 */
+  .menu-btn.active span:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+  }
+
+  .menu-btn.active span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .menu-btn.active span:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+  }
+
+  .modal-box {
+    padding: 28px 20px;
+  }
+
+  .modal-img {
+    height: 200px;
+  }
+}
