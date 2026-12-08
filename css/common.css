@@ -137,6 +137,11 @@ body {
   border: 1px solid var(--border);
   border-radius: 50%;
   font-size: 18px;
+  transition: background-color 0.2s;
+}
+
+.dark-toggle:hover {
+  background-color: var(--bg-sub);
 }
 
 /* 햄버거 버튼은 PC에서 숨김 */

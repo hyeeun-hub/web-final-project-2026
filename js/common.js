@@ -20,3 +20,22 @@ menuBtn.addEventListener('click', toggleMenu);
 gnbLinks.forEach(function (link) {
   link.addEventListener('click', closeMenu);
 });
+
+// ===== 다크모드 =====
+const darkToggle = document.querySelector('.dark-toggle');
+
+// 토글 버튼을 누르면 body에 dark 클래스를 넣었다 뺐다 한다
+function toggleDarkMode() {
+  document.body.classList.toggle('dark');
+
+  // 현재 모드에 맞게 버튼 아이콘과 설명을 바꾼다
+  if (document.body.classList.contains('dark')) {
+    darkToggle.textContent = '☀️';
+    darkToggle.setAttribute('aria-label', '라이트모드 전환');
+  } else {
+    darkToggle.textContent = '🌙';
+    darkToggle.setAttribute('aria-label', '다크모드 전환');
+  }
+}
+
+darkToggle.addEventListener('click', toggleDarkMode);
