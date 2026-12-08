@@ -1,130 +1,150 @@
-/* ===== 섹션 1 : 히어로 (글 + 이미지 좌우 배치) ===== */
+/* ===== 섹션 1 : 히어로 (큰 사진 카드 + 떠 있는 작은 카드) ===== */
 .hero {
-  padding: 80px 0 100px;
-  /* 오른쪽 위에 옅은 파란빛이 번지는 배경 */
-  background: radial-gradient(circle at 85% 10%, var(--point-soft), transparent 45%);
+  padding: 8px 0 40px;
 }
 
-.hero-inner {
-  display: flex;
-  align-items: center;
-}
-
-.hero-text-box {
-  width: 50%;
-  margin-right: 48px;
+.hero-card {
+  position: relative;
+  height: 640px;
+  padding: 56px;
+  border-radius: 32px;
+  overflow: hidden;
+  /* 왼쪽은 단색, 오른쪽으로 갈수록 사진이 보이게 겹친다 */
+  background: linear-gradient(90deg, var(--bg-sub) 28%, transparent 62%),
+    url("https://images.unsplash.com/photo-1623334044303-241021148842?w=1600") right center / cover;
 }
 
 .hero-title {
-  margin-bottom: 24px;
-  font-family: var(--font-title);
-  font-weight: 400;
-  font-size: 68px;
-  line-height: 1.2;
-  letter-spacing: -1px;
+  margin-bottom: 32px;
+  font-size: 52px;
+  font-weight: 300;
+  line-height: 1.25;
+  letter-spacing: -1.5px;
 }
 
-.hero-text {
-  margin-bottom: 36px;
-  font-size: 18px;
-  color: var(--text-sub);
+.hero-title strong {
+  font-weight: 700;
 }
 
-.hero-btns .btn {
-  margin-right: 10px;
-}
-
-.hero-img {
-  width: 50%;
-}
-
-.hero-img img {
-  width: 100%;
-  height: 520px;
-  border-radius: 32px;
-  object-fit: cover;
+/* 사진 위에 떠 있는 반투명 카드 (공통) */
+.hero-float {
+  position: absolute;
+  bottom: 32px;
+  padding: 10px;
+  border-radius: 22px;
+  background-color: var(--glass);
+  backdrop-filter: blur(14px);
   box-shadow: var(--shadow);
 }
 
-/* ===== 섹션 2 : 브랜드 스토리 (이미지 + 글 좌우 배치) ===== */
-.story {
-  padding: 120px 0;
-}
-
-.story-inner {
-  display: flex;
-  align-items: center;
-}
-
-.story-img {
-  width: 50%;
-  margin-right: 64px;
-}
-
-.story-img img {
-  width: 100%;
-  height: 480px;
-  border-radius: 28px;
+.hero-float img {
+  border-radius: 14px;
   object-fit: cover;
 }
 
-.story-text {
-  width: 50%;
+/* 왼쪽 아래 카드 : 이미지 + 짧은 글 가로 배치 */
+.hero-float-left {
+  left: 32px;
+  display: flex;
+  align-items: center;
+  width: 330px;
 }
 
-.story-text p {
-  margin-bottom: 16px;
+.hero-float-left img {
+  width: 110px;
+  height: 130px;
+  margin-right: 16px;
+}
+
+.hero-float-left p {
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* 오른쪽 아래 카드 : 글 + 이미지 세로 배치 */
+.hero-float-right {
+  right: 32px;
+  width: 210px;
+}
+
+.hero-float-right img {
+  width: 100%;
+  height: 150px;
+}
+
+.float-label {
+  padding: 4px 6px 0;
+  font-size: 12px;
   color: var(--text-sub);
 }
 
-.story-text .section-sub {
-  color: var(--point);
+.float-name {
+  margin-bottom: 8px;
+  padding: 0 6px;
+  font-size: 17px;
+  font-weight: 700;
 }
 
-/* 숫자 강조 카드 3개 */
+/* ===== 섹션 2 : 브랜드 스토리 (왼쪽 라벨 + 오른쪽 큰 문장) ===== */
+.story {
+  padding: 100px 0 120px;
+}
+
+.story-inner {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+}
+
+.story-title {
+  margin-bottom: 24px;
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 1.55;
+  letter-spacing: -0.8px;
+}
+
+.story-text > p {
+  max-width: 620px;
+  color: var(--text-sub);
+}
+
+/* 숫자 강조 3개 : 위에 선을 긋고 가로로 나열 */
 .story-point {
   display: flex;
-  margin-top: 32px;
+  margin-top: 48px;
+  border-top: 1px solid var(--border);
 }
 
 .story-point li {
   flex: 1;
-  margin-right: 12px;
-  padding: 20px 16px;
-  border: 1px solid var(--border);
-  border-radius: 16px;
+  padding-top: 20px;
   font-size: 14px;
   color: var(--text-sub);
-  background-color: var(--card);
-}
-
-.story-point li:last-child {
-  margin-right: 0;
 }
 
 .story-point strong {
   display: block;
-  margin-bottom: 2px;
-  font-family: var(--font-title);
-  font-size: 30px;
+  font-family: var(--font-serif);
+  font-size: 44px;
   font-weight: 400;
+  line-height: 1.2;
   color: var(--text);
 }
 
-/* ===== 섹션 3 : 시그니처 메뉴 (카드 그리드) ===== */
+/* ===== 섹션 3 : 시그니처 메뉴 (번호가 붙은 카드 그리드) ===== */
 .menu {
-  padding: 120px 0;
-  background-color: var(--bg-sub);
+  padding: 40px 0 120px;
 }
 
 .menu-list {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
+  gap: 16px;
 }
 
 .menu-card {
-  overflow: hidden;
+  position: relative;
+  padding: 18px;
   border: 1px solid var(--border);
   border-radius: 24px;
   background-color: var(--card);
@@ -132,81 +152,162 @@
 }
 
 .menu-card:hover {
-  transform: translateY(-6px);
+  transform: translateY(-4px);
   box-shadow: var(--shadow);
+}
+
+/* 번호와 화살표 버튼을 한 줄 양 끝에 배치 */
+.menu-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.menu-num {
+  font-size: 13px;
+  color: var(--text-sub);
+}
+
+.menu-more {
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  font-size: 15px;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+/* 버튼의 클릭 영역을 카드 전체로 넓힌다 → 카드 어디를 눌러도 모달이 열림 */
+.menu-more::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.menu-card:hover .menu-more {
+  color: var(--btn-text);
+  background-color: var(--btn-bg);
 }
 
 .menu-card img {
   width: 100%;
   height: 240px;
+  margin-bottom: 18px;
+  border-radius: 16px;
   object-fit: cover;
 }
 
-.menu-info {
-  padding: 24px;
-}
-
 .menu-name {
-  margin-bottom: 6px;
-  font-family: var(--font-title);
-  font-size: 24px;
-  font-weight: 400;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.3px;
 }
 
-/* 카드에서는 설명을 한 줄만 보여주고, 전체 설명은 모달에서 보여준다 */
+/* 카드에서는 설명을 숨기고, 모달에서만 보여준다 */
 .menu-desc {
-  overflow: hidden;
-  margin-bottom: 16px;
-  white-space: nowrap;
-  text-overflow: ellipsis;
+  display: none;
+}
+
+.menu-price {
   font-size: 15px;
   color: var(--text-sub);
 }
 
-/* 가격과 버튼을 한 줄 양 끝에 배치 */
-.menu-bottom {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+/* ===== 섹션 4 : 오늘의 추천 (큰 글자 위에 빵 사진을 겹친 배치) ===== */
+.pick {
+  overflow: hidden;
+  padding: 40px 0 120px;
 }
 
-.menu-price {
-  font-size: 18px;
-  font-weight: 700;
+.pick-stage {
+  position: relative;
+  height: 620px;
 }
 
-.menu-more {
-  padding: 8px 16px;
+/* 뒤에 깔리는 아주 큰 글자 */
+.pick-word {
+  font-family: var(--font-serif);
+  font-size: 190px;
+  line-height: 1;
+  letter-spacing: -4px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* 글자 위에 겹쳐지는 둥근 빵 사진 */
+.pick-img {
+  position: absolute;
+  top: 110px;
+  left: 50%;
+  width: 460px;
+  height: 460px;
+  border-radius: 50%;
+  object-fit: cover;
+  transform: translateX(-50%);
+  box-shadow: var(--shadow);
+}
+
+/* 사진 왼쪽 아래 반투명 가격 카드 */
+.pick-card {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  width: 210px;
+  margin-left: -390px;
+  padding: 20px 22px;
   border: 1px solid var(--border);
+  border-radius: 20px;
+  background-color: var(--glass);
+  backdrop-filter: blur(14px);
+}
+
+.pick-badge {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  padding: 2px 8px;
   border-radius: 999px;
-  font-size: 14px;
+  font-size: 11px;
   font-weight: 700;
-  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+  background-color: var(--bg-sub);
 }
 
-.menu-more:hover {
-  border-color: var(--btn-bg);
-  color: var(--btn-text);
-  background-color: var(--btn-bg);
+.pick-label {
+  font-size: 13px;
+  color: var(--text-sub);
 }
 
-/* ===== 섹션 4 : 고객 후기 ===== */
+.pick-name {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.pick-price {
+  margin-top: 8px;
+  font-size: 17px;
+}
+
+/* ===== 섹션 5 : 고객 후기 ===== */
 .review {
   padding: 120px 0;
+  background-color: var(--bg-sub);
 }
 
 /* Swiper 슬라이더 */
 .review-swiper {
-  --swiper-theme-color: var(--point);
-  --swiper-navigation-size: 24px;
-  margin-top: 16px;
+  --swiper-theme-color: var(--text);
+  --swiper-navigation-size: 22px;
   padding-bottom: 56px;
 }
 
 .review-item {
   height: auto;
-  padding: 40px 48px;
-  border: 1px solid var(--border);
+  padding: 36px 52px;
   border-radius: 24px;
   background-color: var(--card);
 }
@@ -215,29 +316,27 @@
 .review-item::before {
   content: "“";
   display: block;
-  height: 44px;
-  font-family: Georgia, serif;
-  font-size: 72px;
+  height: 40px;
+  font-family: var(--font-serif);
+  font-size: 64px;
   line-height: 1;
-  color: var(--point);
 }
 
 .review-text {
   margin-bottom: 24px;
   font-size: 18px;
   line-height: 1.8;
+  letter-spacing: -0.3px;
 }
 
 .review-name {
   font-size: 14px;
-  font-weight: 700;
   color: var(--text-sub);
 }
 
-/* ===== 섹션 5 : 매장 안내 ===== */
+/* ===== 섹션 6 : 매장 안내 ===== */
 .store {
   padding: 120px 0;
-  background-color: var(--bg-sub);
 }
 
 .store-inner {
@@ -250,20 +349,22 @@
   margin-right: 64px;
 }
 
-/* 매장 정보를 카드 안에 표처럼 정리 */
+/* 매장 정보를 표처럼 정리 (항목마다 아래 선) */
 .store-info {
   display: grid;
-  grid-template-columns: 90px 1fr;
-  row-gap: 16px;
-  margin: 24px 0 32px;
-  padding: 28px;
-  border: 1px solid var(--border);
-  border-radius: 20px;
-  background-color: var(--card);
+  grid-template-columns: 100px 1fr;
+  margin-bottom: 36px;
+  border-top: 1px solid var(--border);
+}
+
+.store-info dt,
+.store-info dd {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border);
 }
 
 .store-info dt {
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .store-info dd {
@@ -276,42 +377,38 @@
 
 .store-img img {
   width: 100%;
-  height: 460px;
-  border-radius: 28px;
+  height: 480px;
+  border-radius: 32px;
   object-fit: cover;
 }
 
 /* ===== 반응형 : 태블릿 (1024px 이하) ===== */
 @media (max-width: 1024px) {
-  .hero {
-    padding: 64px 0 80px;
+  .hero-card {
+    height: 560px;
+    padding: 44px;
   }
 
   .hero-title {
-    font-size: 52px;
+    font-size: 42px;
   }
 
-  .hero-text-box {
-    margin-right: 32px;
-  }
-
-  .hero-img img {
-    height: 420px;
+  .hero-float-left {
+    width: 290px;
   }
 
   .story,
-  .menu,
   .review,
   .store {
     padding: 96px 0;
   }
 
-  .story-img {
-    margin-right: 40px;
+  .story-inner {
+    grid-template-columns: 1fr 3fr;
   }
 
-  .story-img img {
-    height: 400px;
+  .story-title {
+    font-size: 26px;
   }
 
   /* 메뉴 카드 3열 → 2열 */
@@ -319,83 +416,123 @@
     grid-template-columns: repeat(2, 1fr);
   }
 
+  .pick-stage {
+    height: 520px;
+  }
+
+  .pick-word {
+    font-size: 128px;
+    letter-spacing: -3px;
+  }
+
+  .pick-img {
+    top: 80px;
+    width: 400px;
+    height: 400px;
+  }
+
+  .pick-card {
+    margin-left: -330px;
+  }
+
   .store-text {
     margin-right: 40px;
   }
 
   .store-img img {
-    height: 380px;
+    height: 400px;
   }
 }
 
 /* ===== 반응형 : 모바일 (767px 이하) ===== */
 @media (max-width: 767px) {
   .hero {
-    padding: 40px 0 64px;
+    padding: 4px 0 24px;
   }
 
-  /* 글 + 이미지 좌우 배치 → 위아래 배치 */
-  .hero-inner,
-  .story-inner,
-  .store-inner {
-    flex-direction: column;
-  }
-
-  .hero-text-box,
-  .hero-img,
-  .story-img,
-  .story-text,
-  .store-text,
-  .store-img {
-    width: 100%;
-    margin-right: 0;
-  }
-
-  .hero-text-box {
-    margin-bottom: 36px;
+  /* 모바일 : 사진을 아래쪽에 깔고 글은 위에 */
+  .hero-card {
+    height: 600px;
+    padding: 32px 24px;
+    border-radius: 24px;
+    background: linear-gradient(180deg, var(--bg-sub) 30%, transparent 60%),
+      url("https://images.unsplash.com/photo-1623334044303-241021148842?w=900") center bottom / cover;
   }
 
   .hero-title {
-    font-size: 42px;
+    margin-bottom: 24px;
+    font-size: 32px;
+    letter-spacing: -1px;
   }
 
-  .hero-text {
-    font-size: 16px;
+  /* 왼쪽 카드는 숨기고 오른쪽 카드만 작게 보여준다 */
+  .hero-float-left {
+    display: none;
   }
 
-  .hero-img img {
-    height: 300px;
-    border-radius: 24px;
+  .hero-float-right {
+    right: 16px;
+    bottom: 16px;
+    width: 160px;
+  }
+
+  .hero-float-right img {
+    height: 110px;
   }
 
   .story,
-  .menu,
   .review,
   .store {
     padding: 72px 0;
   }
 
-  .story-img {
-    margin-bottom: 32px;
+  /* 라벨 + 문장 좌우 배치 → 위아래 배치 */
+  .story-inner {
+    grid-template-columns: 1fr;
   }
 
-  .story-img img {
-    height: 280px;
-  }
-
-  .story-point li {
-    margin-right: 8px;
-    padding: 14px 10px;
-    font-size: 12px;
+  .story-title {
+    font-size: 22px;
   }
 
   .story-point strong {
-    font-size: 22px;
+    font-size: 32px;
+  }
+
+  .menu {
+    padding: 24px 0 72px;
   }
 
   /* 메뉴 카드 2열 → 1열 */
   .menu-list {
     grid-template-columns: 1fr;
+  }
+
+  .pick {
+    padding: 24px 0 72px;
+  }
+
+  .pick-stage {
+    height: 420px;
+  }
+
+  .pick-word {
+    font-size: 54px;
+    letter-spacing: -1px;
+  }
+
+  .pick-img {
+    top: 70px;
+    width: 280px;
+    height: 280px;
+  }
+
+  .pick-card {
+    bottom: 0;
+    left: 0;
+    width: 180px;
+    margin-left: 0;
+    padding: 16px 18px;
   }
 
   .review-item {
@@ -412,11 +549,22 @@
     display: none;
   }
 
+  .store-inner {
+    flex-direction: column;
+  }
+
+  .store-text,
+  .store-img {
+    width: 100%;
+    margin-right: 0;
+  }
+
   .store-text {
     margin-bottom: 40px;
   }
 
   .store-img img {
     height: 260px;
+    border-radius: 24px;
   }
 }

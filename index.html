@@ -7,7 +7,8 @@
   <title>오늘의 오븐 | Today's Oven</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&amp;family=Nanum+Gothic:wght@400;700;800&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&amp;family=Gowun+Batang:wght@700&amp;display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11.1.14/swiper-bundle.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css">
   <link rel="stylesheet" href="css/reset.css">
@@ -38,123 +39,136 @@
   </header>
 
   <main>
-    <!-- 섹션 1 : 히어로 -->
+    <!-- 섹션 1 : 히어로 (큰 사진 카드 + 떠 있는 작은 카드) -->
     <section class="hero">
-      <div class="inner hero-inner">
-        <div class="hero-text-box">
-          <p class="section-sub">Bakery &amp; Cafe</p>
-          <h2 class="hero-title">오늘 구운 빵,<br>오늘의 오븐</h2>
-          <p class="hero-text">매일 새벽 5시, 그날 팔 만큼만 굽습니다.<br>어제의 빵은 팔지 않는 동네 빵집입니다.</p>
-          <div class="hero-btns">
-            <a href="contact.html" class="btn">케이크 예약하기</a>
-            <a href="#menu" class="btn btn-line">메뉴 보기</a>
+      <div class="inner">
+        <div class="hero-card">
+          <h2 class="hero-title">매일 아침 갓 구운 빵,<br><strong>오늘의 오븐에서.</strong></h2>
+          <a href="contact.html" class="btn hero-btn">케이크 예약하기</a>
+
+          <!-- 왼쪽 아래 : 브랜드 소개 카드 -->
+          <div class="hero-float hero-float-left">
+            <img src="https://images.unsplash.com/photo-1486887396153-fa416526c108?w=300" alt="갓 구운 빵을 두 손으로 감싸 든 모습">
+            <p>매일 새벽 5시,<br>그날 팔 만큼만 굽습니다.</p>
           </div>
-        </div>
-        <div class="hero-img">
-          <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=1000" alt="밀 이삭과 함께 놓인 둥근 호밀빵">
+
+          <!-- 오른쪽 아래 : 이번 주 추천 카드 -->
+          <div class="hero-float hero-float-right">
+            <p class="float-label">이번 주 추천</p>
+            <p class="float-name">딸기 생크림 케이크</p>
+            <img src="https://images.unsplash.com/photo-1621303837174-89787a7d4729?w=300" alt="분홍색 크림이 흐르는 딸기 생크림 케이크">
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 섹션 2 : 브랜드 스토리 -->
+    <!-- 섹션 2 : 브랜드 스토리 (왼쪽 라벨 + 오른쪽 큰 문장) -->
     <section class="story" id="story">
       <div class="inner story-inner">
-        <div class="story-img" data-aos="fade-up">
-          <img src="https://images.unsplash.com/photo-1517686469429-8bdb88b9f907?w=900" alt="밀가루 반죽을 손으로 치대는 모습">
-        </div>
-        <div class="story-text" data-aos="fade-up" data-aos-delay="150">
-          <p class="section-sub">Our Story</p>
-          <h2 class="section-title">작은 오븐 하나로<br>시작했습니다</h2>
-          <p>오늘의 오븐은 2019년, 골목 안 6평짜리 작은 가게에서 시작했습니다. 오븐 한 대로 하루에 구울 수 있는 빵은 많지 않았지만, 그래서 더 정성스럽게 구웠습니다.</p>
-          <p>지금도 원칙은 같습니다. 국산 밀과 무항생제 우유, 직접 만든 천연 발효종만 사용하고, 그날 구운 빵은 그날 모두 판매합니다. 남은 빵은 다음 날 팔지 않고 지역 나눔 냉장고에 기부합니다.</p>
+        <p class="section-sub" data-aos="fade-up">Brand Story</p>
+        <div class="story-text" data-aos="fade-up" data-aos-delay="100">
+          <h2 class="story-title">오늘의 오븐은 2019년, 골목 안 작은 가게에서 시작했습니다. 그날 구운 빵은 그날 모두 판매하고, 어제의 빵은 팔지 않는다는 약속을 지금도 지키고 있어요.</h2>
+          <p>국산 밀과 무항생제 우유, 직접 만든 천연 발효종만 사용합니다. 남은 빵은 다음 날 팔지 않고 지역 나눔 냉장고에 기부합니다.</p>
           <ul class="story-point">
             <li><strong>05:00</strong>매일 굽기 시작</li>
             <li><strong>100%</strong>국산 밀 사용</li>
-            <li><strong>0개</strong>어제 구운 빵</li>
+            <li><strong>0</strong>어제 구운 빵 판매</li>
           </ul>
         </div>
       </div>
     </section>
 
-    <!-- 섹션 3 : 시그니처 메뉴 -->
+    <!-- 섹션 3 : 시그니처 메뉴 (번호가 붙은 카드 그리드) -->
     <section class="menu" id="menu">
       <div class="inner">
-        <p class="section-sub">Signature Menu</p>
-        <h2 class="section-title">오늘의 오븐 시그니처</h2>
-        <p class="section-desc">'자세히 보기'를 누르면 메뉴의 자세한 이야기를 볼 수 있어요.</p>
+        <div class="menu-head">
+          <p class="section-sub">Signature Menu</p>
+          <h2 class="section-title">오늘의 오븐 시그니처</h2>
+        </div>
 
         <ul class="menu-list">
           <li class="menu-card" data-aos="fade-up">
+            <div class="menu-top">
+              <p class="menu-num">(01)</p>
+              <button type="button" class="menu-more" aria-label="천연발효 캄파뉴 자세히 보기">↗</button>
+            </div>
             <img src="https://images.unsplash.com/photo-1586444248902-2f64eddc13df?w=600" alt="겉이 단단하게 구워진 둥근 캄파뉴">
-            <div class="menu-info">
-              <h3 class="menu-name">천연발효 캄파뉴</h3>
-              <p class="menu-desc">48시간 저온 숙성한 천연 발효종으로 구워 겉은 바삭하고 속은 쫀득합니다. 은은한 산미가 있어 수프나 샐러드와 잘 어울립니다.</p>
-              <div class="menu-bottom">
-                <p class="menu-price">7,500원</p>
-                <button type="button" class="menu-more">자세히 보기</button>
-              </div>
-            </div>
+            <h3 class="menu-name">천연발효 캄파뉴</h3>
+            <p class="menu-desc">48시간 저온 숙성한 천연 발효종으로 구워 겉은 바삭하고 속은 쫀득합니다. 은은한 산미가 있어 수프나 샐러드와 잘 어울립니다.</p>
+            <p class="menu-price">7,500원</p>
           </li>
           <li class="menu-card" data-aos="fade-up">
+            <div class="menu-top">
+              <p class="menu-num">(02)</p>
+              <button type="button" class="menu-more" aria-label="버터 크루아상 자세히 보기">↗</button>
+            </div>
             <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=600" alt="슈거파우더가 뿌려진 크루아상 두 개">
-            <div class="menu-info">
-              <h3 class="menu-name">버터 크루아상</h3>
-              <p class="menu-desc">프랑스산 고메 버터를 27겹으로 접어 구웠습니다. 한 입 베어 물면 바스러지는 결과 진한 버터 향을 느낄 수 있습니다.</p>
-              <div class="menu-bottom">
-                <p class="menu-price">4,200원</p>
-                <button type="button" class="menu-more">자세히 보기</button>
-              </div>
-            </div>
+            <h3 class="menu-name">버터 크루아상</h3>
+            <p class="menu-desc">프랑스산 고메 버터를 27겹으로 접어 구웠습니다. 한 입 베어 물면 바스러지는 결과 진한 버터 향을 느낄 수 있습니다.</p>
+            <p class="menu-price">4,200원</p>
           </li>
           <li class="menu-card" data-aos="fade-up">
+            <div class="menu-top">
+              <p class="menu-num">(03)</p>
+              <button type="button" class="menu-more" aria-label="우유 식빵 자세히 보기">↗</button>
+            </div>
             <img src="https://images.unsplash.com/photo-1549931319-a545dcf3bc73?w=600" alt="도마 위에 썰어 놓은 식빵">
-            <div class="menu-info">
-              <h3 class="menu-name">우유 식빵</h3>
-              <p class="menu-desc">물 대신 우유로만 반죽해 결이 부드럽고 촉촉합니다. 아이들 간식이나 아침 토스트로 가장 많이 찾는 메뉴입니다.</p>
-              <div class="menu-bottom">
-                <p class="menu-price">5,800원</p>
-                <button type="button" class="menu-more">자세히 보기</button>
-              </div>
-            </div>
+            <h3 class="menu-name">우유 식빵</h3>
+            <p class="menu-desc">물 대신 우유로만 반죽해 결이 부드럽고 촉촉합니다. 아이들 간식이나 아침 토스트로 가장 많이 찾는 메뉴입니다.</p>
+            <p class="menu-price">5,800원</p>
           </li>
           <li class="menu-card" data-aos="fade-up">
+            <div class="menu-top">
+              <p class="menu-num">(04)</p>
+              <button type="button" class="menu-more" aria-label="초코칩 쿠키 자세히 보기">↗</button>
+            </div>
             <img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=600" alt="그릇에 담긴 초코칩 쿠키">
-            <div class="menu-info">
-              <h3 class="menu-name">초코칩 쿠키</h3>
-              <p class="menu-desc">벨기에산 다크 초콜릿을 큼직하게 넣어 겉은 바삭하고 속은 꾸덕합니다. 3개 묶음으로 판매합니다.</p>
-              <div class="menu-bottom">
-                <p class="menu-price">6,000원</p>
-                <button type="button" class="menu-more">자세히 보기</button>
-              </div>
-            </div>
+            <h3 class="menu-name">초코칩 쿠키</h3>
+            <p class="menu-desc">벨기에산 다크 초콜릿을 큼직하게 넣어 겉은 바삭하고 속은 꾸덕합니다. 3개 묶음으로 판매합니다.</p>
+            <p class="menu-price">6,000원</p>
           </li>
           <li class="menu-card" data-aos="fade-up">
+            <div class="menu-top">
+              <p class="menu-num">(05)</p>
+              <button type="button" class="menu-more" aria-label="딸기 생크림 케이크 자세히 보기">↗</button>
+            </div>
             <img src="https://images.unsplash.com/photo-1621303837174-89787a7d4729?w=600" alt="분홍색 크림이 흐르는 딸기 생크림 케이크">
-            <div class="menu-info">
-              <h3 class="menu-name">딸기 생크림 케이크</h3>
-              <p class="menu-desc">제철 국산 딸기와 동물성 생크림만 사용합니다. 생일·기념일 케이크로 가장 인기가 많으며 3일 전까지 예약할 수 있습니다.</p>
-              <div class="menu-bottom">
-                <p class="menu-price">38,000원</p>
-                <button type="button" class="menu-more">자세히 보기</button>
-              </div>
-            </div>
+            <h3 class="menu-name">딸기 생크림 케이크</h3>
+            <p class="menu-desc">제철 국산 딸기와 동물성 생크림만 사용합니다. 생일·기념일 케이크로 가장 인기가 많으며 3일 전까지 예약할 수 있습니다.</p>
+            <p class="menu-price">38,000원</p>
           </li>
           <li class="menu-card" data-aos="fade-up">
-            <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=600" alt="라떼 아트가 그려진 카페라떼 두 잔">
-            <div class="menu-info">
-              <h3 class="menu-name">오븐 라떼</h3>
-              <p class="menu-desc">직접 로스팅한 고소한 원두에 우유를 더했습니다. 빵과 함께 마시기 좋도록 산미를 줄이고 고소함을 살렸습니다.</p>
-              <div class="menu-bottom">
-                <p class="menu-price">5,000원</p>
-                <button type="button" class="menu-more">자세히 보기</button>
-              </div>
+            <div class="menu-top">
+              <p class="menu-num">(06)</p>
+              <button type="button" class="menu-more" aria-label="오븐 라떼 자세히 보기">↗</button>
             </div>
+            <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=600" alt="라떼 아트가 그려진 카페라떼 두 잔">
+            <h3 class="menu-name">오븐 라떼</h3>
+            <p class="menu-desc">직접 로스팅한 고소한 원두에 우유를 더했습니다. 빵과 함께 마시기 좋도록 산미를 줄이고 고소함을 살렸습니다.</p>
+            <p class="menu-price">5,000원</p>
           </li>
         </ul>
       </div>
     </section>
 
-    <!-- 섹션 4 : 고객 후기 -->
+    <!-- 섹션 4 : 오늘의 추천 (큰 글자 위에 빵 사진을 겹친 배치) -->
+    <section class="pick">
+      <div class="inner">
+        <p class="section-sub">Today's Pick</p>
+        <div class="pick-stage" data-aos="fade-up">
+          <p class="pick-word" aria-hidden="true">Today's Oven</p>
+          <img src="https://images.unsplash.com/photo-1586444248902-2f64eddc13df?w=900" alt="겉이 단단하게 구워진 둥근 캄파뉴" class="pick-img">
+          <div class="pick-card">
+            <span class="pick-badge">BEST</span>
+            <p class="pick-label">오늘의 추천</p>
+            <h2 class="pick-name">천연발효 캄파뉴</h2>
+            <p class="pick-price">7,500원</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 섹션 5 : 고객 후기 -->
     <section class="review" id="review">
       <div class="inner">
         <p class="section-sub">Review</p>
@@ -190,7 +204,7 @@
       </div>
     </section>
 
-    <!-- 섹션 5 : 매장 안내 -->
+    <!-- 섹션 6 : 매장 안내 -->
     <section class="store" id="store">
       <div class="inner store-inner">
         <div class="store-text" data-aos="fade-up">
@@ -229,7 +243,7 @@
   <!-- 공통 푸터 -->
   <footer class="footer">
     <div class="inner">
-      <p class="footer-logo">오늘의 오븐</p>
+      <p class="footer-logo">Today's Oven</p>
       <p>서울시 마포구 오븐골목길 12, 1층 · 02-123-4567</p>
       <p>화 – 일 08:00 – 20:00 · 매주 월요일 휴무</p>
       <p class="copyright">&copy; 2026 Today's Oven. All rights reserved.</p>
