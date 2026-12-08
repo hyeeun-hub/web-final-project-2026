@@ -22,6 +22,29 @@ moreBtns.forEach(function (btn) {
   });
 });
 
+// ===== 오늘의 추천 : 요일마다 다른 메뉴 보여주기 =====
+// 배열 순서 = 요일 번호 (0 일요일 ~ 6 토요일)
+const todayPicks = [
+  { name: '딸기 생크림 케이크', price: '38,000원', img: '1565958011703-44f9829ba187', alt: '딸기와 생크림을 층층이 쌓은 케이크' },
+  { name: '우유식빵', price: '6,500원', img: '1598373182133-52452f7691ef', alt: '도마 위에 두툼하게 썰어 놓은 식빵' },
+  { name: '앙버터 소금빵', price: '4,200원', img: '1555507036-ab1f4038808a', alt: '노릇하게 구워진 버터 빵' },
+  { name: '딸기 요거트모찌', price: '4,500원', img: '1488477181946-6428a0291777', alt: '딸기와 요거트가 담긴 작은 유리컵' },
+  { name: '바스크 치즈케이크', price: '32,000원', img: '1567171466295-4afa63d45416', alt: '블루베리를 올린 치즈케이크 한 조각' },
+  { name: '초코 생크림 케이크', price: '36,000원', img: '1578985545062-69928b1d9587', alt: '초콜릿 크림으로 장식한 케이크' },
+  { name: '쪽파크림치즈 소금빵', price: '4,200원', img: '1555507036-ab1f4038808a', alt: '노릇하게 구워진 버터 빵' }
+];
+const dayNames = ['일', '월', '화', '수', '목', '금', '토'];
+
+const today = new Date().getDay(); // 오늘 요일 번호 (0 ~ 6)
+const pick = todayPicks[today];
+const pickImg = document.querySelector('.pick-img');
+
+pickImg.src = 'https://images.unsplash.com/photo-' + pick.img + '?w=900';
+pickImg.alt = pick.alt;
+document.querySelector('.pick-label').textContent = dayNames[today] + '요일의 추천';
+document.querySelector('.pick-name').textContent = pick.name;
+document.querySelector('.pick-price').textContent = pick.price;
+
 // ===== 라이브러리 1 : Swiper (고객 후기 슬라이더) =====
 const reviewSwiper = new Swiper('.review-swiper', {
   slidesPerView: 1, // 모바일·태블릿 : 한 번에 1개
