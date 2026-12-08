@@ -40,11 +40,19 @@
   <main>
     <!-- 섹션 1 : 히어로 -->
     <section class="hero">
-      <div class="inner">
-        <p class="hero-sub">Today's Oven Bakery &amp; Cafe</p>
-        <h2 class="hero-title">오늘 구운 빵,<br>오늘의 오븐</h2>
-        <p class="hero-text">매일 새벽 5시, 그날 팔 만큼만 굽습니다.<br>어제의 빵은 팔지 않는 동네 빵집입니다.</p>
-        <a href="contact.html" class="btn">케이크 예약하기</a>
+      <div class="inner hero-inner">
+        <div class="hero-text-box">
+          <p class="section-sub">Bakery &amp; Cafe</p>
+          <h2 class="hero-title">오늘 구운 빵,<br>오늘의 오븐</h2>
+          <p class="hero-text">매일 새벽 5시, 그날 팔 만큼만 굽습니다.<br>어제의 빵은 팔지 않는 동네 빵집입니다.</p>
+          <div class="hero-btns">
+            <a href="contact.html" class="btn">케이크 예약하기</a>
+            <a href="#menu" class="btn btn-line">메뉴 보기</a>
+          </div>
+        </div>
+        <div class="hero-img">
+          <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=1000" alt="밀 이삭과 함께 놓인 둥근 호밀빵">
+        </div>
       </div>
     </section>
 
@@ -81,8 +89,10 @@
             <div class="menu-info">
               <h3 class="menu-name">천연발효 캄파뉴</h3>
               <p class="menu-desc">48시간 저온 숙성한 천연 발효종으로 구워 겉은 바삭하고 속은 쫀득합니다. 은은한 산미가 있어 수프나 샐러드와 잘 어울립니다.</p>
-              <p class="menu-price">7,500원</p>
-              <button type="button" class="menu-more">자세히 보기</button>
+              <div class="menu-bottom">
+                <p class="menu-price">7,500원</p>
+                <button type="button" class="menu-more">자세히 보기</button>
+              </div>
             </div>
           </li>
           <li class="menu-card" data-aos="fade-up">
@@ -90,8 +100,10 @@
             <div class="menu-info">
               <h3 class="menu-name">버터 크루아상</h3>
               <p class="menu-desc">프랑스산 고메 버터를 27겹으로 접어 구웠습니다. 한 입 베어 물면 바스러지는 결과 진한 버터 향을 느낄 수 있습니다.</p>
-              <p class="menu-price">4,200원</p>
-              <button type="button" class="menu-more">자세히 보기</button>
+              <div class="menu-bottom">
+                <p class="menu-price">4,200원</p>
+                <button type="button" class="menu-more">자세히 보기</button>
+              </div>
             </div>
           </li>
           <li class="menu-card" data-aos="fade-up">
@@ -99,8 +111,10 @@
             <div class="menu-info">
               <h3 class="menu-name">우유 식빵</h3>
               <p class="menu-desc">물 대신 우유로만 반죽해 결이 부드럽고 촉촉합니다. 아이들 간식이나 아침 토스트로 가장 많이 찾는 메뉴입니다.</p>
-              <p class="menu-price">5,800원</p>
-              <button type="button" class="menu-more">자세히 보기</button>
+              <div class="menu-bottom">
+                <p class="menu-price">5,800원</p>
+                <button type="button" class="menu-more">자세히 보기</button>
+              </div>
             </div>
           </li>
           <li class="menu-card" data-aos="fade-up">
@@ -108,8 +122,10 @@
             <div class="menu-info">
               <h3 class="menu-name">초코칩 쿠키</h3>
               <p class="menu-desc">벨기에산 다크 초콜릿을 큼직하게 넣어 겉은 바삭하고 속은 꾸덕합니다. 3개 묶음으로 판매합니다.</p>
-              <p class="menu-price">6,000원</p>
-              <button type="button" class="menu-more">자세히 보기</button>
+              <div class="menu-bottom">
+                <p class="menu-price">6,000원</p>
+                <button type="button" class="menu-more">자세히 보기</button>
+              </div>
             </div>
           </li>
           <li class="menu-card" data-aos="fade-up">
@@ -117,8 +133,10 @@
             <div class="menu-info">
               <h3 class="menu-name">딸기 생크림 케이크</h3>
               <p class="menu-desc">제철 국산 딸기와 동물성 생크림만 사용합니다. 생일·기념일 케이크로 가장 인기가 많으며 3일 전까지 예약할 수 있습니다.</p>
-              <p class="menu-price">38,000원</p>
-              <button type="button" class="menu-more">자세히 보기</button>
+              <div class="menu-bottom">
+                <p class="menu-price">38,000원</p>
+                <button type="button" class="menu-more">자세히 보기</button>
+              </div>
             </div>
           </li>
           <li class="menu-card" data-aos="fade-up">
@@ -126,8 +144,10 @@
             <div class="menu-info">
               <h3 class="menu-name">오븐 라떼</h3>
               <p class="menu-desc">직접 로스팅한 고소한 원두에 우유를 더했습니다. 빵과 함께 마시기 좋도록 산미를 줄이고 고소함을 살렸습니다.</p>
-              <p class="menu-price">5,000원</p>
-              <button type="button" class="menu-more">자세히 보기</button>
+              <div class="menu-bottom">
+                <p class="menu-price">5,000원</p>
+                <button type="button" class="menu-more">자세히 보기</button>
+              </div>
             </div>
           </li>
         </ul>
@@ -143,23 +163,23 @@
         <div class="swiper review-swiper" data-aos="fade-up">
           <ul class="swiper-wrapper">
             <li class="swiper-slide review-item">
-              <p class="review-text">“아침마다 줄 서는 이유가 있었어요. 캄파뉴는 하루 지나도 촉촉해서 이틀에 한 번은 꼭 사러 갑니다.”</p>
+              <p class="review-text">아침마다 줄 서는 이유가 있었어요. 캄파뉴는 하루 지나도 촉촉해서 이틀에 한 번은 꼭 사러 갑니다.</p>
               <p class="review-name">망원동 주민 김○○ 님</p>
             </li>
             <li class="swiper-slide review-item">
-              <p class="review-text">“딸기 생크림 케이크로 아이 생일 파티를 했는데, 달지 않고 딸기가 정말 많이 들어 있어서 다들 감탄했어요.”</p>
+              <p class="review-text">딸기 생크림 케이크로 아이 생일 파티를 했는데, 달지 않고 딸기가 정말 많이 들어 있어서 다들 감탄했어요.</p>
               <p class="review-name">케이크 예약 고객 이○○ 님</p>
             </li>
             <li class="swiper-slide review-item">
-              <p class="review-text">“크루아상 결이 살아 있어요. 라떼랑 같이 먹으면 아침 한 끼로 충분합니다.”</p>
+              <p class="review-text">크루아상 결이 살아 있어요. 라떼랑 같이 먹으면 아침 한 끼로 충분합니다.</p>
               <p class="review-name">근처 직장인 박○○ 님</p>
             </li>
             <li class="swiper-slide review-item">
-              <p class="review-text">“남은 빵을 나눔 냉장고에 기부한다는 이야기를 듣고 더 자주 오게 됐어요. 빵도 맛있고 마음도 따뜻한 곳.”</p>
+              <p class="review-text">남은 빵을 나눔 냉장고에 기부한다는 이야기를 듣고 더 자주 오게 됐어요. 빵도 맛있고 마음도 따뜻한 곳.</p>
               <p class="review-name">단골 고객 최○○ 님</p>
             </li>
             <li class="swiper-slide review-item">
-              <p class="review-text">“우유 식빵은 아이가 그냥 뜯어 먹을 만큼 부드러워요. 토스트로 구우면 더 맛있습니다.”</p>
+              <p class="review-text">우유 식빵은 아이가 그냥 뜯어 먹을 만큼 부드러워요. 토스트로 구우면 더 맛있습니다.</p>
               <p class="review-name">세 아이 엄마 정○○ 님</p>
             </li>
           </ul>
