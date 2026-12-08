@@ -102,8 +102,8 @@ body {
 .logo {
   margin-right: auto;
   font-family: var(--font-serif);
-  font-size: 26px;
-  font-weight: 700;
+  font-size: 30px;
+  font-weight: 400;
   letter-spacing: -0.5px;
 }
 
@@ -274,7 +274,7 @@ body {
   }
 
   .logo {
-    font-size: 22px;
+    font-size: 26px;
   }
 
   /* GNB를 숨기고 햄버거 버튼을 누르면 아래로 펼쳐지게 한다 */
