@@ -1,3 +1,16 @@
+// ===== 라이브러리 3 : Flatpickr (픽업 희망일 달력) =====
+const datePicker = flatpickr('#pickup-date', {
+  locale: 'ko', // 한국어 달력
+  dateFormat: 'Y-m-d', // 2026-12-24 형식
+  minDate: new Date().fp_incr(3), // 오늘로부터 3일 뒤부터 선택 가능
+  disable: [
+    function (date) {
+      return date.getDay() === 1; // 월요일(휴무일)은 선택할 수 없다
+    }
+  ],
+  disableMobile: true // 모바일에서도 같은 달력을 사용한다
+});
+
 // ===== 케이크 예약 폼 검증 =====
 const form = document.querySelector('.contact-form');
 const nameInput = document.querySelector('#name');
@@ -72,6 +85,7 @@ function validateForm(event) {
   if (isValid) {
     openModal(successModal);
     form.reset();
+    datePicker.clear(); // 달력에서 고른 날짜도 지운다
   }
 }
 
