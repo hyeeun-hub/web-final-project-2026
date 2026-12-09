@@ -11,12 +11,49 @@ const datePicker = flatpickr('#pickup-date', {
   disableMobile: true // 모바일에서도 같은 달력을 사용한다
 });
 
+// ===== 예약 종류 탭 (일반 케이크 / 주문제작 케이크) =====
+const orderTabs = document.querySelectorAll('.order-tab');
+const orderPanels = document.querySelectorAll('.order-panel');
+const customPanel = orderPanels[1]; // 두 번째 칸 = 주문제작 케이크
+
+// 탭을 누르면 모든 탭·칸의 active를 지우고, 누른 탭과 같은 순서의 칸에만 active를 붙인다
+orderTabs.forEach(function (tab, index) {
+  tab.addEventListener('click', function () {
+    orderTabs.forEach(function (item) {
+      item.classList.remove('active');
+    });
+    orderPanels.forEach(function (panel) {
+      panel.classList.remove('active');
+    });
+    tab.classList.add('active');
+    orderPanels[index].classList.add('active');
+  });
+});
+
+// ===== 주문제작 케이크 예상 금액 =====
+const totalPrice = document.querySelector('.total-price');
+const optionInputs = customPanel.querySelectorAll('input[type="radio"]');
+
+// 선택한 크기 가격 + 모양 추가 금액을 더해 보여준다
+function updateTotal() {
+  const size = customPanel.querySelector('input[name="size"]:checked');
+  const shape = customPanel.querySelector('input[name="shape"]:checked');
+  const total = Number(size.dataset.price) + Number(shape.dataset.price);
+  totalPrice.textContent = total.toLocaleString() + '원';
+}
+
+optionInputs.forEach(function (input) {
+  input.addEventListener('change', updateTotal);
+});
+
 // ===== 케이크 예약 폼 검증 =====
 const form = document.querySelector('.contact-form');
 const nameInput = document.querySelector('#name');
 const emailInput = document.querySelector('#email');
 const phoneInput = document.querySelector('#phone');
 const dateInput = document.querySelector('#pickup-date');
+const timeInput = document.querySelector('#pickup-time');
+const designInput = document.querySelector('#design');
 const successModal = document.querySelector('#success-modal');
 
 // 이메일 형식 : 글자@글자.글자
@@ -73,12 +110,29 @@ function validateForm(event) {
     clearError(phoneInput);
   }
 
-  // 4. 픽업 희망일
+  // 4. 픽업 날짜
   if (dateInput.value.trim() === '') {
-    showError(dateInput, '픽업 희망일을 선택해 주세요.');
+    showError(dateInput, '픽업 날짜를 선택해 주세요.');
     isValid = false;
   } else {
     clearError(dateInput);
+  }
+
+  // 5. 픽업 시간
+  if (timeInput.value === '') {
+    showError(timeInput, '픽업 시간을 선택해 주세요.');
+    isValid = false;
+  } else {
+    clearError(timeInput);
+  }
+
+  // 6. 디자인 시안 : 주문제작 칸에서 '원하는 모양'을 골랐다면 파일이 꼭 있어야 한다
+  const shape = customPanel.querySelector('input[name="shape"]:checked');
+  if (customPanel.classList.contains('active') && shape.value === 'free' && designInput.value === '') {
+    showError(designInput, '원하는 모양은 디자인 시안을 올려 주세요.');
+    isValid = false;
+  } else {
+    clearError(designInput);
   }
 
   // 모두 통과하면 완료 모달을 띄우고 폼을 비운다
@@ -86,6 +140,7 @@ function validateForm(event) {
     openModal(successModal);
     form.reset();
     datePicker.clear(); // 달력에서 고른 날짜도 지운다
+    updateTotal(); // 예상 금액도 처음 값으로 되돌린다
   }
 }
 
