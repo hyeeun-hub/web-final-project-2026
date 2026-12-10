@@ -25,7 +25,7 @@
 
 .contact-img {
   width: 100%;
-  height: 300px;
+  height: 320px;
   margin-bottom: 28px;
   border-radius: 24px;
   object-fit: cover;
@@ -58,15 +58,6 @@
   border-radius: 24px;
   background-color: var(--card);
   box-shadow: var(--shadow);
-}
-
-/* 화면에는 숨기고 화면 낭독기에서만 읽히는 글자 */
-.blind {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
 }
 
 /* 단계 묶음 (1 케이크 / 2 픽업 / 3 주문자 정보) */
@@ -107,7 +98,7 @@ fieldset {
 }
 
 .form-group label,
-.form-group legend {
+.contact-form legend {
   display: block;
   margin-bottom: 8px;
   font-size: 15px;
@@ -270,19 +261,6 @@ fieldset {
   box-shadow: 0 0 0 4px var(--point-soft);
 }
 
-/* 케이크 사진 카드 */
-.cake-option span {
-  padding: 8px 8px 12px;
-}
-
-.cake-option img {
-  width: 100%;
-  height: 96px;
-  margin-bottom: 10px;
-  border-radius: 8px;
-  object-fit: cover;
-}
-
 /* 예상 금액 */
 .order-total {
   display: flex;
@@ -350,7 +328,8 @@ fieldset {
     padding: 28px 20px;
   }
 
-  /* 크기 카드 3열 → 1열, 모양 카드 4열 → 2열, 시간 버튼 5열 → 3열 */
+  /* 케이크 · 크기 카드 3열 → 1열, 모양 카드 4열 → 2열, 시간 버튼 5열 → 3열 */
+  .cake-list,
   .size-list {
     grid-template-columns: 1fr;
   }
@@ -361,10 +340,6 @@ fieldset {
 
   .time-list {
     grid-template-columns: repeat(3, 1fr);
-  }
-
-  .cake-option img {
-    height: 72px;
   }
 
   .option span {
