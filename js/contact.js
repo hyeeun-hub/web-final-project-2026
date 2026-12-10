@@ -27,33 +27,42 @@ orderTabs.forEach(function (tab, index) {
     });
     tab.classList.add('active');
     orderPanels[index].classList.add('active');
-    updateTotal(); // 탭이 바뀌면 금액도 그 칸 기준으로 다시 계산한다
+    updateOrder(); // 탭이 바뀌면 금액과 사진도 그 칸 기준으로 바꾼다
   });
 });
 
-// ===== 예상 금액 =====
+// ===== 예상 금액 + 왼쪽 케이크 사진 =====
 const totalPrice = document.querySelector('.total-price');
+const contactImg = document.querySelector('.contact-img');
 const priceInputs = document.querySelectorAll('.order-panel input[type="radio"]');
 
-// 일반 케이크 : 고른 케이크 가격
-// 주문제작 케이크 : 고른 크기 가격 + 모양 추가 금액
-function updateTotal() {
+// 사진 번호(data-img)로 왼쪽 사진을 바꾼다
+function changeImage(imgId, alt) {
+  contactImg.src = 'https://images.unsplash.com/photo-' + imgId + '?w=800';
+  contactImg.alt = alt;
+}
+
+// 일반 케이크 : 고른 케이크 가격, 고른 케이크 사진
+// 주문제작 케이크 : 고른 크기 가격 + 모양 추가 금액, 주문제작 사진
+function updateOrder() {
   let total = 0;
 
   if (customPanel.classList.contains('active')) {
     const size = customPanel.querySelector('input[name="size"]:checked');
     const shape = customPanel.querySelector('input[name="shape"]:checked');
     total = Number(size.dataset.price) + Number(shape.dataset.price);
+    changeImage(customPanel.dataset.img, customPanel.dataset.alt);
   } else {
     const cake = document.querySelector('input[name="cake"]:checked');
     total = Number(cake.dataset.price);
+    changeImage(cake.dataset.img, cake.dataset.alt);
   }
 
   totalPrice.textContent = total.toLocaleString() + '원';
 }
 
 priceInputs.forEach(function (input) {
-  input.addEventListener('change', updateTotal);
+  input.addEventListener('change', updateOrder);
 });
 
 // ===== 케이크 예약 폼 검증 =====
@@ -150,7 +159,7 @@ function validateForm(event) {
     openModal(successModal);
     form.reset();
     datePicker.clear(); // 달력에서 고른 날짜도 지운다
-    updateTotal(); // 예상 금액도 처음 값으로 되돌린다
+    updateOrder(); // 예상 금액과 사진도 처음 값으로 되돌린다
   }
 }
 
