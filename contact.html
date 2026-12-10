@@ -54,112 +54,120 @@
           </ul>
         </div>
 
-        <!-- 오른쪽 : 예약 폼 -->
+        <!-- 오른쪽 : 예약 폼 (1 케이크 → 2 픽업 → 3 주문자 정보 순서) -->
         <form class="contact-form" novalidate>
-          <!-- 예약 종류 탭 : 누른 탭의 칸만 보여준다 -->
-          <div class="order-tabs">
-            <button type="button" class="order-tab active">일반 케이크</button>
-            <button type="button" class="order-tab">주문제작 케이크</button>
-          </div>
+          <!-- 1단계 : 케이크 고르기 -->
+          <div class="form-section">
+            <h3 class="form-step"><span class="step-num">1</span>케이크 고르기</h3>
 
-          <!-- 칸 1 : 일반 케이크 -->
-          <div class="order-panel active">
-            <div class="form-group">
-              <label for="cake">케이크 종류</label>
-              <select id="cake" name="cake">
-                <option value="strawberry">딸기 생크림 케이크 (38,000원)</option>
-                <option value="chocolate">초코 생크림 케이크 (36,000원)</option>
-                <option value="basque">바스크 치즈케이크 (32,000원)</option>
-              </select>
+            <!-- 예약 종류 탭 : 누른 탭의 칸만 보여준다 -->
+            <div class="order-tabs">
+              <button type="button" class="order-tab active">일반 케이크</button>
+              <button type="button" class="order-tab">주문제작 케이크</button>
             </div>
-          </div>
 
-          <!-- 칸 2 : 주문제작 케이크 -->
-          <div class="order-panel">
-            <fieldset class="form-group">
-              <legend>케이크 크기</legend>
+            <!-- 칸 1 : 일반 케이크 -->
+            <fieldset class="order-panel active">
+              <legend class="blind">케이크 종류</legend>
               <div class="option-list">
-                <label class="option"><input type="radio" name="size" value="bento" data-price="18000" checked><span>도시락 케이크<small>10cm · 1~2인 · 18,000원</small></span></label>
-                <label class="option"><input type="radio" name="size" value="no1" data-price="32000"><span>1호<small>15cm · 2~4인 · 32,000원</small></span></label>
-                <label class="option"><input type="radio" name="size" value="no2" data-price="42000"><span>2호<small>18cm · 4~6인 · 42,000원</small></span></label>
+                <label class="option cake-option"><input type="radio" name="cake" value="strawberry" data-price="38000" checked><span><img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=300" alt="딸기와 생크림을 층층이 쌓은 케이크">딸기 생크림<small>38,000원</small></span></label>
+                <label class="option cake-option"><input type="radio" name="cake" value="chocolate" data-price="36000"><span><img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=300" alt="초콜릿 크림으로 장식한 케이크">초코 생크림<small>36,000원</small></span></label>
+                <label class="option cake-option"><input type="radio" name="cake" value="basque" data-price="32000"><span><img src="https://images.unsplash.com/photo-1567171466295-4afa63d45416?w=300" alt="블루베리를 올린 치즈케이크 한 조각">바스크 치즈케이크<small>32,000원</small></span></label>
               </div>
             </fieldset>
 
-            <fieldset class="form-group">
-              <legend>케이크 모양</legend>
-              <div class="option-list option-list-4">
-                <label class="option"><input type="radio" name="shape" value="round" data-price="0" checked><span>원형<small>기본</small></span></label>
-                <label class="option"><input type="radio" name="shape" value="square" data-price="1000"><span>사각<small>+1,000원</small></span></label>
-                <label class="option"><input type="radio" name="shape" value="heart" data-price="2000"><span>하트<small>+2,000원</small></span></label>
-                <label class="option"><input type="radio" name="shape" value="free" data-price="5000"><span>원하는 모양<small>+5,000원</small></span></label>
+            <!-- 칸 2 : 주문제작 케이크 -->
+            <div class="order-panel">
+              <fieldset class="form-group">
+                <legend>크기</legend>
+                <div class="option-list size-list">
+                  <label class="option"><input type="radio" name="size" value="bento" data-price="18000" checked><span>도시락 케이크<small>10cm · 1~2인 · 18,000원</small></span></label>
+                  <label class="option"><input type="radio" name="size" value="no1" data-price="32000"><span>1호<small>15cm · 2~4인 · 32,000원</small></span></label>
+                  <label class="option"><input type="radio" name="size" value="no2" data-price="42000"><span>2호<small>18cm · 4~6인 · 42,000원</small></span></label>
+                </div>
+              </fieldset>
+
+              <fieldset class="form-group">
+                <legend>모양</legend>
+                <div class="option-list option-list-4">
+                  <label class="option"><input type="radio" name="shape" value="round" data-price="0" checked><span>원형<small>기본</small></span></label>
+                  <label class="option"><input type="radio" name="shape" value="square" data-price="1000"><span>사각<small>+1,000원</small></span></label>
+                  <label class="option"><input type="radio" name="shape" value="heart" data-price="2000"><span>하트<small>+2,000원</small></span></label>
+                  <label class="option"><input type="radio" name="shape" value="free" data-price="5000"><span>원하는 모양<small>+5,000원</small></span></label>
+                </div>
+              </fieldset>
+
+              <div class="form-group">
+                <label for="lettering">레터링 문구</label>
+                <input type="text" id="lettering" name="lettering" maxlength="20" placeholder="예: 생일 축하해 (20자 이내)">
               </div>
-            </fieldset>
 
-            <div class="form-group">
-              <label for="lettering">레터링 문구</label>
-              <input type="text" id="lettering" name="lettering" maxlength="20" placeholder="예: 생일 축하해 (20자 이내)">
+              <div class="form-group">
+                <label for="design">디자인 시안</label>
+                <input type="file" id="design" name="design" accept="image/*">
+                <p class="form-help">원하는 디자인 사진을 올려 주세요. '원하는 모양'을 고르면 꼭 올려야 합니다.</p>
+                <p class="error-msg"></p>
+              </div>
             </div>
-
-            <div class="form-group">
-              <label for="design">디자인 시안</label>
-              <input type="file" id="design" name="design" accept="image/*">
-              <p class="form-help">원하는 디자인 사진을 올려 주세요. '원하는 모양'을 고르면 꼭 올려야 합니다.</p>
-              <p class="error-msg"></p>
-            </div>
-
-            <p class="order-total">예상 금액 <strong class="total-price">18,000원</strong></p>
           </div>
 
-          <!-- 공통 : 픽업 날짜 · 시간 -->
-          <div class="form-row">
+          <!-- 2단계 : 픽업 날짜 · 시간 -->
+          <div class="form-section">
+            <h3 class="form-step"><span class="step-num">2</span>픽업 날짜 · 시간</h3>
+
             <div class="form-group">
               <label for="pickup-date">픽업 날짜 <span class="required">*</span></label>
-              <input type="text" id="pickup-date" name="pickup-date" placeholder="날짜 선택">
+              <input type="text" id="pickup-date" name="pickup-date" placeholder="📅 날짜를 선택해 주세요">
+              <p class="error-msg"></p>
+            </div>
+
+            <fieldset class="form-group">
+              <legend>픽업 시간 <span class="required">*</span></legend>
+              <div class="option-list time-list">
+                <label class="option"><input type="radio" name="pickup-time" value="11:00"><span>11:00</span></label>
+                <label class="option"><input type="radio" name="pickup-time" value="12:00"><span>12:00</span></label>
+                <label class="option"><input type="radio" name="pickup-time" value="13:00"><span>13:00</span></label>
+                <label class="option"><input type="radio" name="pickup-time" value="14:00"><span>14:00</span></label>
+                <label class="option"><input type="radio" name="pickup-time" value="15:00"><span>15:00</span></label>
+                <label class="option"><input type="radio" name="pickup-time" value="16:00"><span>16:00</span></label>
+                <label class="option"><input type="radio" name="pickup-time" value="17:00"><span>17:00</span></label>
+                <label class="option"><input type="radio" name="pickup-time" value="18:00"><span>18:00</span></label>
+                <label class="option"><input type="radio" name="pickup-time" value="19:00"><span>19:00</span></label>
+              </div>
+              <p class="error-msg"></p>
+            </fieldset>
+          </div>
+
+          <!-- 3단계 : 주문자 정보 -->
+          <div class="form-section">
+            <h3 class="form-step"><span class="step-num">3</span>주문자 정보</h3>
+
+            <div class="form-group">
+              <label for="name">이름 <span class="required">*</span></label>
+              <input type="text" id="name" name="name" placeholder="홍길동">
               <p class="error-msg"></p>
             </div>
 
             <div class="form-group">
-            <label for="pickup-time">픽업 시간 <span class="required">*</span></label>
-            <select id="pickup-time" name="pickup-time" class="pickup-time">
-              <option value="">시간을 선택해 주세요</option>
-              <option value="11:00">11:00</option>
-              <option value="12:00">12:00</option>
-              <option value="13:00">13:00</option>
-              <option value="14:00">14:00</option>
-              <option value="15:00">15:00</option>
-              <option value="16:00">16:00</option>
-              <option value="17:00">17:00</option>
-              <option value="18:00">18:00</option>
-              <option value="19:00">19:00</option>
-            </select>
+              <label for="phone">연락처 <span class="required">*</span></label>
+              <input type="tel" id="phone" name="phone" placeholder="010-1234-5678">
               <p class="error-msg"></p>
+            </div>
+
+            <div class="form-group">
+              <label for="email">이메일 <span class="required">*</span></label>
+              <input type="email" id="email" name="email" placeholder="example@email.com">
+              <p class="error-msg"></p>
+            </div>
+
+            <div class="form-group">
+              <label for="message">요청사항</label>
+              <textarea id="message" name="message" rows="3" placeholder="초 개수, 알레르기 등을 적어 주세요."></textarea>
             </div>
           </div>
 
-          <!-- 공통 : 주문자 정보 -->
-          <div class="form-group">
-            <label for="name">이름 <span class="required">*</span></label>
-            <input type="text" id="name" name="name" placeholder="홍길동">
-            <p class="error-msg"></p>
-          </div>
-
-          <div class="form-group">
-            <label for="email">이메일 <span class="required">*</span></label>
-            <input type="email" id="email" name="email" placeholder="example@email.com">
-            <p class="error-msg"></p>
-          </div>
-
-          <div class="form-group">
-            <label for="phone">연락처 <span class="required">*</span></label>
-            <input type="tel" id="phone" name="phone" placeholder="010-1234-5678">
-            <p class="error-msg"></p>
-          </div>
-
-          <div class="form-group">
-            <label for="message">요청사항</label>
-            <textarea id="message" name="message" rows="3" placeholder="초 개수, 알레르기 등을 적어 주세요."></textarea>
-          </div>
-
+          <!-- 예상 금액 + 제출 -->
+          <p class="order-total">예상 금액 <strong class="total-price">38,000원</strong></p>
           <button type="submit" class="btn submit-btn">예약 신청하기</button>
         </form>
       </div>
