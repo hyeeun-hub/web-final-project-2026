@@ -23,12 +23,16 @@
   color: var(--text-sub);
 }
 
+/* 배경을 지운 케이크 사진 : 잘리지 않게 전체를 보여준다 */
 .contact-img {
   width: 100%;
   height: 320px;
   margin-bottom: 28px;
+  padding: 28px;
+  border: 1px solid var(--border);
   border-radius: 24px;
-  object-fit: cover;
+  object-fit: contain;
+  background-color: var(--card);
 }
 
 .contact-notice li {
