@@ -36,9 +36,9 @@ const totalPrice = document.querySelector('.total-price');
 const contactImg = document.querySelector('.contact-img');
 const priceInputs = document.querySelectorAll('.order-panel input[type="radio"]');
 
-// 사진 번호(data-img)로 왼쪽 사진을 바꾼다
-function changeImage(imgId, alt) {
-  contactImg.src = 'https://images.unsplash.com/photo-' + imgId + '?w=800';
+// 사진 경로(data-img)로 왼쪽 사진을 바꾼다
+function changeImage(imgSrc, alt) {
+  contactImg.src = imgSrc;
   contactImg.alt = alt;
 }
 

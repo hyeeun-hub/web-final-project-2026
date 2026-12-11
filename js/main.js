@@ -25,13 +25,13 @@ moreBtns.forEach(function (btn) {
 // ===== 오늘의 추천 : 요일마다 다른 메뉴 보여주기 =====
 // 배열 순서 = 요일 번호 (0 일요일 ~ 6 토요일)
 const todayPicks = [
-  { name: '딸기 생크림 케이크', price: '38,000원', img: '1602663491496-73f07481dbea', alt: '딸기를 올린 생크림 케이크 한 조각' },
-  { name: '우유식빵', price: '6,500원', img: '1620921568790-c1cf8984624c', alt: '흰 종이 위에 놓인 식빵 한 덩어리' },
-  { name: '앙버터 소금빵', price: '4,200원', img: '1609889132708-e31330e6c7a4', alt: '흰 배경 위에 놓인 노릇한 버터 롤빵' },
-  { name: '딸기 요거트모찌', price: '4,500원', img: '1629984164142-21c2039de926', alt: '동그랗고 하얀 찹쌀 모찌' },
-  { name: '바스크 치즈케이크', price: '32,000원', img: '1635327173758-85badf17f995', alt: '접시에 담긴 치즈케이크 한 조각' },
-  { name: '티라미수', price: '6,500원', img: '1712262582604-4cbafeeca156', alt: '코코아 가루를 뿌린 네모난 티라미수' },
-  { name: '시나몬롤', price: '4,800원', img: '1786052596281-63149bee7ad5', alt: '아이싱을 입힌 시나몬 롤' }
+  { name: '딸기 생크림 케이크', price: '38,000원', img: 'images/menu/strawberry-cake.png', alt: '딸기를 올린 분홍빛 딸기 생크림 케이크 한 조각' },
+  { name: '우유식빵', price: '6,500원', img: 'images/menu/milk-bread.png', alt: '가지런히 썰어 놓은 하얀 식빵' },
+  { name: '앙버터 소금빵', price: '4,200원', img: 'images/menu/salt-bread.png', alt: '결이 살아 있는 노릇한 버터 빵' },
+  { name: '초코 브라우니', price: '3,800원', img: 'images/menu/brownie.png', alt: '네모나게 잘라 쌓아 올린 초코 브라우니' },
+  { name: '바스크 치즈케이크', price: '32,000원', img: 'images/menu/basque-cheesecake.png', alt: '윗면을 노릇하게 구운 치즈케이크 한 조각' },
+  { name: '티라미수', price: '6,500원', img: 'images/menu/tiramisu.png', alt: '코코아 가루를 뿌린 네모난 티라미수' },
+  { name: '시나몬롤', price: '4,800원', img: 'images/menu/cinnamon-roll.png', alt: '하얀 아이싱이 흘러내리는 시나몬롤' }
 ];
 const dayNames = ['일', '월', '화', '수', '목', '금', '토'];
 
@@ -39,7 +39,7 @@ const today = new Date().getDay(); // 오늘 요일 번호 (0 ~ 6)
 const pick = todayPicks[today];
 const pickImg = document.querySelector('.pick-img');
 
-pickImg.src = 'https://images.unsplash.com/photo-' + pick.img + '?w=900';
+pickImg.src = pick.img;
 pickImg.alt = pick.alt;
 document.querySelector('.pick-label').textContent = dayNames[today] + '요일의 추천';
 document.querySelector('.pick-name').textContent = pick.name;
