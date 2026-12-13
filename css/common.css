@@ -16,6 +16,10 @@
   --header-bg: rgba(242, 241, 238, 0.85);
   --glass: rgba(251, 250, 248, 0.75); /* 반투명 유리 카드 */
   --shadow: 0 16px 40px rgba(28, 26, 24, 0.08);
+  --poster-bg: #b8c2a4; /* 히어로 포스터 : 세이지 그린 */
+  --poster-title: #f7f3ea; /* 포스터 큰 제목 : 크림색 */
+  --poster-script: #3d4a32; /* 포스터 필기체 : 짙은 초록 */
+  --poster-text: #2c3424; /* 포스터 아래 소개 글 */
 }
 
 /* ===== 색상 변수 (다크 모드) ===== */
@@ -33,6 +37,10 @@ body.dark {
   --header-bg: rgba(18, 17, 16, 0.85);
   --glass: rgba(31, 29, 27, 0.75);
   --shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+  --poster-bg: #3a4332;
+  --poster-title: #7a8768;
+  --poster-script: #e6ecd8;
+  --poster-text: #e6ecd8;
 }
 
 /* ===== 기본 ===== */
