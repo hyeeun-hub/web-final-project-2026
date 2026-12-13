@@ -1,4 +1,4 @@
-/* ===== 섹션 1 : 히어로 (큰 사진 카드 + 떠 있는 작은 카드) ===== */
+/* ===== 섹션 1 : 히어로 (메뉴 사진을 흩어 놓은 포스터) ===== */
 .hero {
   padding: 8px 0 40px;
 }
@@ -6,85 +6,125 @@
 .hero-card {
   position: relative;
   height: 640px;
-  padding: 56px;
   border-radius: 32px;
   overflow: hidden;
-  /* 왼쪽은 단색, 오른쪽으로 갈수록 사진이 보이게 겹친다 */
-  background: linear-gradient(90deg, var(--bg-sub) 28%, transparent 62%),
-    url("https://images.unsplash.com/photo-1623334044303-241021148842?w=1600") right center / cover;
+  text-align: center;
+  background-color: var(--poster-bg);
 }
 
-.hero-title {
-  margin-bottom: 32px;
-  font-size: 52px;
-  font-weight: 300;
-  line-height: 1.25;
-  letter-spacing: -1.5px;
-}
-
-.hero-title strong {
-  font-weight: 700;
-}
-
-/* 사진 위에 떠 있는 반투명 카드 (공통) */
-.hero-float {
+/* 큰 영어 제목 : 카드 가운데 */
+.poster-title {
   position: absolute;
-  bottom: 32px;
-  padding: 10px;
-  border-radius: 22px;
-  background-color: var(--glass);
-  backdrop-filter: blur(14px);
-  box-shadow: var(--shadow);
+  top: 170px;
+  left: 0;
+  width: 100%;
+  font-size: 220px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -8px;
+  color: var(--poster-title);
 }
 
-.hero-float img {
-  border-radius: 14px;
-  object-fit: cover;
+/* 필기체 부제 : 제목 위에 살짝 기울여 겹친다 */
+.poster-script {
+  position: absolute;
+  top: 120px;
+  left: 0;
+  z-index: 2;
+  width: 100%;
+  font-family: "Dancing Script", cursive;
+  font-size: 84px;
+  line-height: 1;
+  color: var(--poster-script);
+  transform: rotate(-6deg);
 }
 
-/* 왼쪽 아래 카드 : 이미지 + 짧은 글 가로 배치 */
-.hero-float-left {
-  left: 32px;
-  display: flex;
-  align-items: center;
-  width: 330px;
+/* 메뉴 사진 (공통) : 그림자를 넣어 종이 위에 놓인 느낌 */
+.poster-item {
+  position: absolute;
+  z-index: 1;
+  filter: drop-shadow(0 14px 18px rgba(40, 48, 32, 0.25));
 }
 
-.hero-float-left img {
-  width: 110px;
-  height: 130px;
-  margin-right: 16px;
+.item-salt {
+  top: 36px;
+  left: 56px;
+  width: 230px;
+  transform: rotate(-8deg);
 }
 
-.hero-float-left p {
-  font-size: 14px;
-  line-height: 1.6;
+.item-milk {
+  top: 40px;
+  left: 360px;
+  width: 140px;
+  transform: rotate(-10deg);
 }
 
-/* 오른쪽 아래 카드 : 글 + 이미지 세로 배치 */
-.hero-float-right {
-  right: 32px;
+.item-strawberry {
+  top: 28px;
+  right: 80px;
+  width: 150px;
+  transform: rotate(8deg);
+}
+
+.item-cinnamon {
+  top: 280px;
+  left: 24px;
+  width: 190px;
+  transform: rotate(6deg);
+}
+
+.item-chocolate {
+  top: 250px;
+  right: 40px;
+  width: 150px;
+  transform: rotate(-8deg);
+}
+
+.item-brownie {
+  bottom: 120px;
+  left: 230px;
+  width: 170px;
+  transform: rotate(-6deg);
+}
+
+.item-tiramisu {
+  bottom: 28px;
+  left: 48px;
+  width: 170px;
+  transform: rotate(4deg);
+}
+
+.item-basque {
+  bottom: 140px;
+  right: 290px;
+  width: 140px;
+  transform: rotate(6deg);
+}
+
+.item-mochi {
+  bottom: 36px;
+  right: 56px;
   width: 210px;
 }
 
-.hero-float-right img {
+/* 아래 가운데 : 한 줄 소개 + 버튼 */
+.poster-bottom {
+  position: absolute;
+  bottom: 40px;
+  left: 0;
+  z-index: 2;
   width: 100%;
-  height: 150px;
-  padding: 8px;
-  object-fit: contain; /* 배경을 지운 사진이 잘리지 않게 전체를 보여준다 */
-  background-color: var(--card);
 }
 
-.float-label {
-  padding: 4px 6px 0;
-  font-size: 12px;
-  color: var(--text-sub);
+.hero-title {
+  margin-bottom: 16px;
+  font-size: 20px;
+  font-weight: 400;
+  color: var(--poster-text);
 }
 
-.float-name {
-  margin-bottom: 8px;
-  padding: 0 6px;
-  font-size: 17px;
+.hero-title strong {
   font-weight: 700;
 }
 
@@ -397,15 +437,63 @@
 @media (max-width: 1024px) {
   .hero-card {
     height: 560px;
-    padding: 44px;
   }
 
-  .hero-title {
-    font-size: 42px;
+  .poster-title {
+    top: 150px;
+    font-size: 160px;
+    letter-spacing: -5px;
   }
 
-  .hero-float-left {
-    width: 290px;
+  .poster-script {
+    top: 110px;
+    font-size: 64px;
+  }
+
+  .item-salt {
+    left: 32px;
+    width: 180px;
+  }
+
+  .item-milk {
+    left: 260px;
+    width: 120px;
+  }
+
+  .item-strawberry {
+    right: 48px;
+    width: 120px;
+  }
+
+  .item-cinnamon {
+    top: 250px;
+    width: 150px;
+  }
+
+  .item-chocolate {
+    top: 230px;
+    right: 24px;
+    width: 120px;
+  }
+
+  .item-brownie {
+    left: 170px;
+    width: 140px;
+  }
+
+  .item-tiramisu {
+    left: 24px;
+    width: 140px;
+  }
+
+  .item-basque {
+    right: 200px;
+    width: 120px;
+  }
+
+  .item-mochi {
+    right: 28px;
+    width: 170px;
   }
 
   .story,
@@ -463,34 +551,68 @@
     padding: 4px 0 24px;
   }
 
-  /* 모바일 : 사진을 아래쪽에 깔고 글은 위에 */
+  /* 모바일 : 제목을 위로 올리고 사진은 몇 개만 작게 보여준다 */
   .hero-card {
     height: 600px;
-    padding: 32px 24px;
     border-radius: 24px;
-    background: linear-gradient(180deg, var(--bg-sub) 30%, transparent 60%),
-      url("https://images.unsplash.com/photo-1623334044303-241021148842?w=900") center bottom / cover;
   }
 
-  .hero-title {
-    margin-bottom: 24px;
-    font-size: 32px;
-    letter-spacing: -1px;
+  .poster-title {
+    top: 150px;
+    font-size: 84px;
+    letter-spacing: -3px;
   }
 
-  /* 왼쪽 카드는 숨기고 오른쪽 카드만 작게 보여준다 */
-  .hero-float-left {
+  .poster-script {
+    top: 118px;
+    font-size: 40px;
+  }
+
+  .item-salt {
+    top: 24px;
+    left: 16px;
+    width: 130px;
+  }
+
+  .item-strawberry {
+    top: 20px;
+    right: 24px;
+    width: 90px;
+  }
+
+  .item-cinnamon {
+    top: 250px;
+    left: 8px;
+    width: 120px;
+  }
+
+  .item-chocolate {
+    top: 250px;
+    right: 12px;
+    width: 96px;
+  }
+
+  .item-mochi {
+    bottom: 150px;
+    right: 50%;
+    width: 150px;
+    margin-right: -75px; /* 가운데 정렬 : 너비의 절반만큼 되돌린다 */
+  }
+
+  .item-milk,
+  .item-brownie,
+  .item-tiramisu,
+  .item-basque {
     display: none;
   }
 
-  .hero-float-right {
-    right: 16px;
-    bottom: 16px;
-    width: 160px;
+  .poster-bottom {
+    bottom: 32px;
   }
 
-  .hero-float-right img {
-    height: 110px;
+  .hero-title {
+    padding: 0 16px;
+    font-size: 16px;
   }
 
   .story,
