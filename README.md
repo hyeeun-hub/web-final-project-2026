@@ -67,3 +67,131 @@
 | 3. 모달 | 메인 – 메뉴 카드 / 문의하기 – 예약 완료 | 메뉴 카드 클릭 시 상세 모달 열기, 닫기 버튼 · 배경 클릭으로 닫기 |
 | 4. 폼 에러 확인 | 문의하기 – 케이크 예약 폼 | 필수 입력 5개(픽업 날짜, 픽업 시간, 이름, 이메일, 연락처) 빈칸 검사, 이메일 · 연락처 형식 검사, 주문제작에서 '원하는 모양' 선택 시 디자인 시안 필수 검사, 일반 케이크 수량 1~10개 검사, 빵 · 디저트 수량 0~10개 검사, 입력칸 아래 에러 메시지 표시 |
 | 5. 라이브러리 | 메인 후기 / 문의 날짜 / 메인 섹션 | Swiper · Flatpickr · AOS 사용 |
+
+## 5. 코드 설명
+
+### 문항 1. 다크모드 토글 흐름 (이벤트 → 함수 → 클래스 변화)
+
+**① 이벤트 연결** : 두 페이지(`index.html`, `contact.html`) 헤더에 같은 버튼이 있다.
+
+```html
+<button type="button" class="dark-toggle" aria-label="다크모드 전환">🌙</button>
+```
+
+두 페이지 모두 `js/common.js`를 불러오고, 이 파일에서 `querySelector`로 버튼을 찾아 **click 이벤트**에 `toggleDarkMode` 함수를 연결한다.
+
+```js
+const darkToggle = document.querySelector('.dark-toggle');
+darkToggle.addEventListener('click', toggleDarkMode);
+```
+
+**② 함수 동작** : 버튼을 누르면 `toggleDarkMode` 함수가 실행된다.
+
+```js
+function toggleDarkMode() {
+  document.body.classList.toggle('dark');
+
+  if (document.body.classList.contains('dark')) {
+    darkToggle.textContent = '☀️';
+    darkToggle.setAttribute('aria-label', '라이트모드 전환');
+  } else {
+    darkToggle.textContent = '🌙';
+    darkToggle.setAttribute('aria-label', '다크모드 전환');
+  }
+}
+```
+
+**③ 클래스 추가 · 제거** : `document.body.classList.toggle('dark')`는 `<body>`에 `dark` 클래스가 없으면 넣고, 있으면 뺀다. 그다음 `classList.contains('dark')`로 지금 다크모드인지 확인한다. 다크모드면 버튼 글자를 ☀️로, 아니면 🌙로 바꾼다. 버튼 설명(`aria-label`)도 함께 바꾼다.
+
+**④ CSS에서 색이 바뀌는 원리** : `css/common.css`의 `:root`에 라이트 모드 색을 CSS 변수로 정해 두었다. `body.dark` 선택자에서는 같은 이름의 변수 값을 어두운 색으로 다시 정의한다.
+
+```css
+:root {
+  --bg: #f2f1ee;
+  --text: #1c1a18;
+  --card: #fbfaf8;
+  /* ... */
+}
+
+body.dark {
+  --bg: #121110;
+  --text: #f1eee9;
+  --card: #1f1d1b;
+  /* ... */
+}
+
+body {
+  color: var(--text);
+  background-color: var(--bg);
+  transition: background-color 0.3s, color 0.3s;
+}
+```
+
+모든 요소가 색을 직접 쓰지 않고 `var(--bg)`, `var(--text)`처럼 변수를 쓴다. 그래서 JS가 `body`에 `dark` 클래스를 붙이면 `body.dark`의 변수 값이 적용되고, 페이지 전체 색이 한 번에 바뀐다. 히어로 포스터 색(`--poster-bg` 등)도 같은 방식으로 바뀐다. `transition` 때문에 0.3초 동안 부드럽게 바뀐다.
+
+**정리** : `.dark-toggle` 클릭 → `toggleDarkMode()` 실행 → `body`에 `dark` 클래스 추가 · 제거 → `body.dark`의 CSS 변수 값 적용 → 화면 전체 색 전환
+
+### 문항 2. 반응형 영역 : 시그니처 메뉴 섹션 (`index.html` `#menu`)
+
+**HTML 구조**
+
+```html
+<section class="menu" id="menu">
+  <div class="inner">
+    <div class="menu-head"> ... </div>
+    <div class="menu-tabs"> 종류별 탭 버튼 4개 </div>
+    <ul class="menu-list">
+      <li class="menu-card" data-category="bread"> 번호, 사진, 이름, 가격 </li>
+      ... (카드 9개)
+    </ul>
+  </div>
+</section>
+```
+
+`ul.menu-list`가 카드 9개(`li.menu-card`)를 담고, 이 목록에 CSS Grid를 적용해 카드를 바둑판처럼 놓는다.
+
+**기본 (PC, 1025px 이상)** : `css/main.css`
+
+```css
+.menu {
+  padding: 100px 0 120px;
+}
+
+.menu-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+```
+
+**태블릿 : `@media (max-width: 1024px)`**
+
+```css
+.menu {
+  padding: 96px 0;
+}
+
+.menu-list {
+  grid-template-columns: repeat(2, 1fr);
+}
+```
+
+**모바일 : `@media (max-width: 767px)`**
+
+```css
+.menu {
+  padding: 72px 0;
+}
+
+.menu-list {
+  grid-template-columns: 1fr;
+}
+```
+
+| 화면 | 미디어쿼리 조건 | `grid-template-columns` | `.menu`의 `padding` | 화면 변화 |
+|---|---|---|---|---|
+| PC | 조건 없음 (기본) | `repeat(3, 1fr)` | `100px 0 120px` | 카드가 한 줄에 3개씩, 3줄로 놓인다 |
+| 태블릿 | `max-width: 1024px` | `repeat(2, 1fr)` | `96px 0` | 화면이 좁아져 한 줄에 2개씩 놓인다. 카드 하나의 너비가 넓어져 사진이 작게 찌그러지지 않는다 |
+| 모바일 | `max-width: 767px` | `1fr` | `72px 0` | 카드가 한 줄에 1개씩 세로로 쌓인다. 위아래 여백도 줄여 작은 화면에서 스크롤 길이를 줄인다 |
+
+`1fr`은 남은 공간을 1칸씩 똑같이 나눈다는 뜻이다. 그래서 열 수만 3 → 2 → 1로 바꾸면 카드 너비가 화면에 맞게 자동으로 늘어나고 줄어든다. 카드 사이 간격은 `gap: 16px`를 모든 화면에서 그대로 쓴다.
