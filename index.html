@@ -91,8 +91,16 @@
           <h2 class="section-title">오늘의 오븐 시그니처</h2>
         </div>
 
+        <!-- 종류별 탭 : 누른 종류의 카드만 보여준다 -->
+        <div class="menu-tabs">
+          <button type="button" class="menu-tab active" data-category="all">전체</button>
+          <button type="button" class="menu-tab" data-category="bread">빵</button>
+          <button type="button" class="menu-tab" data-category="dessert">디저트</button>
+          <button type="button" class="menu-tab" data-category="cake">케이크</button>
+        </div>
+
         <ul class="menu-list">
-          <li class="menu-card" data-aos="fade-up">
+          <li class="menu-card" data-category="bread" data-aos="fade-up">
             <div class="menu-top">
               <p class="menu-num">(01)</p>
               <button type="button" class="menu-more" aria-label="소금빵 자세히 보기">↗</button>
@@ -100,9 +108,17 @@
             <img src="images/menu/salt-bread.png" alt="결이 살아 있는 노릇한 버터 빵">
             <h3 class="menu-name">소금빵</h3>
             <p class="menu-desc">프랑스산 버터를 돌돌 말아 구워 겉은 바삭하고 속은 촉촉합니다. 기본 · 앙버터 · 마늘 · 쪽파크림치즈 · 초코 5가지 맛이 있습니다.</p>
+            <!-- 맛 · 종류별 가격 (화면에는 숨기고 모달에서 보여준다) -->
+            <ul class="menu-options">
+              <li>기본 소금빵<span>3,000원</span></li>
+              <li>앙버터 소금빵<span>4,200원</span></li>
+              <li>마늘 소금빵<span>3,500원</span></li>
+              <li>쪽파크림치즈 소금빵<span>3,800원</span></li>
+              <li>초코 소금빵<span>3,500원</span></li>
+            </ul>
             <p class="menu-price">3,000원~</p>
           </li>
-          <li class="menu-card" data-aos="fade-up">
+          <li class="menu-card" data-category="bread" data-aos="fade-up">
             <div class="menu-top">
               <p class="menu-num">(02)</p>
               <button type="button" class="menu-more" aria-label="우유식빵 자세히 보기">↗</button>
@@ -112,7 +128,7 @@
             <p class="menu-desc">물 대신 우유로만 반죽해 결이 부드럽고 촉촉합니다. 아이들 간식이나 아침 토스트로 가장 많이 찾는 메뉴입니다.</p>
             <p class="menu-price">6,500원</p>
           </li>
-          <li class="menu-card" data-aos="fade-up">
+          <li class="menu-card" data-category="bread" data-aos="fade-up">
             <div class="menu-top">
               <p class="menu-num">(03)</p>
               <button type="button" class="menu-more" aria-label="시나몬롤 자세히 보기">↗</button>
@@ -122,7 +138,7 @@
             <p class="menu-desc">버터 반죽에 시나몬 설탕을 돌돌 말아 굽고, 크림치즈 아이싱을 듬뿍 올렸습니다. 따뜻하게 데워 먹으면 더 맛있습니다.</p>
             <p class="menu-price">4,800원</p>
           </li>
-          <li class="menu-card" data-aos="fade-up">
+          <li class="menu-card" data-category="dessert" data-aos="fade-up">
             <div class="menu-top">
               <p class="menu-num">(04)</p>
               <button type="button" class="menu-more" aria-label="초코 브라우니 자세히 보기">↗</button>
@@ -132,7 +148,7 @@
             <p class="menu-desc">벨기에산 다크 초콜릿을 듬뿍 넣어 겉은 바삭하고 속은 꾸덕하게 구웠습니다. 우유 한 잔과 잘 어울립니다.</p>
             <p class="menu-price">3,800원</p>
           </li>
-          <li class="menu-card" data-aos="fade-up">
+          <li class="menu-card" data-category="dessert" data-aos="fade-up">
             <div class="menu-top">
               <p class="menu-num">(05)</p>
               <button type="button" class="menu-more" aria-label="요거트과일모찌 자세히 보기">↗</button>
@@ -140,9 +156,15 @@
             <img src="images/menu/fruit-mochi.png" alt="흰 접시에 담긴 과일 모찌, 단면에 딸기 · 망고 · 귤 · 키위가 보인다">
             <h3 class="menu-name">요거트과일모찌</h3>
             <p class="menu-desc">쫀득한 찹쌀 반죽 안에 상큼한 요거트 크림과 생과일을 통째로 넣었습니다. 딸기 · 망고 · 블루베리 3가지 맛이 있습니다.</p>
+            <!-- 맛 · 종류별 가격 (화면에는 숨기고 모달에서 보여준다) -->
+            <ul class="menu-options">
+              <li>딸기 요거트모찌<span>4,500원</span></li>
+              <li>망고 요거트모찌<span>4,800원</span></li>
+              <li>블루베리 요거트모찌<span>4,800원</span></li>
+            </ul>
             <p class="menu-price">4,500원~</p>
           </li>
-          <li class="menu-card" data-aos="fade-up">
+          <li class="menu-card" data-category="dessert" data-aos="fade-up">
             <div class="menu-top">
               <p class="menu-num">(06)</p>
               <button type="button" class="menu-more" aria-label="티라미수 자세히 보기">↗</button>
@@ -152,7 +174,7 @@
             <p class="menu-desc">에스프레소에 적신 레이디핑거와 마스카포네 크림을 층층이 쌓고 코코아 가루를 뿌렸습니다.</p>
             <p class="menu-price">6,500원</p>
           </li>
-          <li class="menu-card" data-aos="fade-up">
+          <li class="menu-card" data-category="cake" data-aos="fade-up">
             <div class="menu-top">
               <p class="menu-num">(07)</p>
               <button type="button" class="menu-more" aria-label="생크림 케이크 자세히 보기">↗</button>
@@ -160,9 +182,14 @@
             <img src="images/menu/strawberry-cake.png" alt="딸기를 올린 분홍빛 딸기 생크림 케이크 한 조각">
             <h3 class="menu-name">생크림 케이크</h3>
             <p class="menu-desc">동물성 생크림만 사용해 달지 않고 부드럽습니다. 홀케이크가 아닌 조각으로 판매하며, 제철 딸기를 듬뿍 올린 딸기 생크림과 진한 초코 생크림 2가지 모두 한 조각 7,000원입니다.</p>
+            <!-- 맛 · 종류별 가격 (화면에는 숨기고 모달에서 보여준다) -->
+            <ul class="menu-options">
+              <li>딸기 생크림 (1조각)<span>7,000원</span></li>
+              <li>초코 생크림 (1조각)<span>7,000원</span></li>
+            </ul>
             <p class="menu-price">7,000원 (1조각)</p>
           </li>
-          <li class="menu-card" data-aos="fade-up">
+          <li class="menu-card" data-category="cake" data-aos="fade-up">
             <div class="menu-top">
               <p class="menu-num">(08)</p>
               <button type="button" class="menu-more" aria-label="바스크 치즈케이크 자세히 보기">↗</button>
@@ -172,7 +199,7 @@
             <p class="menu-desc">겉은 캐러멜처럼 진하게 태우고 속은 크림처럼 꾸덕하게 구웠습니다. 진한 크림치즈 맛을 좋아하는 분께 추천합니다.</p>
             <p class="menu-price">7,000원 (1조각)</p>
           </li>
-          <li class="menu-card" data-aos="fade-up">
+          <li class="menu-card" data-category="cake" data-aos="fade-up">
             <div class="menu-top">
               <p class="menu-num">(09)</p>
               <button type="button" class="menu-more" aria-label="주문제작 케이크 자세히 보기">↗</button>
@@ -271,6 +298,7 @@
       <img src="images/menu/salt-bread.png" alt="" class="modal-img">
       <h3 class="modal-title" id="menu-modal-title">메뉴 이름</h3>
       <p class="modal-desc">메뉴 설명</p>
+      <ul class="modal-options"></ul>
       <p class="modal-price">가격</p>
     </div>
   </div>
