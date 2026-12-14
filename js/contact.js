@@ -35,6 +35,9 @@ orderTabs.forEach(function (tab, index) {
 const totalPrice = document.querySelector('.total-price');
 const contactImg = document.querySelector('.contact-img');
 const priceInputs = document.querySelectorAll('.order-panel input[type="radio"]');
+const quantityInput = document.querySelector('#quantity');
+const minusBtn = document.querySelector('.qty-minus');
+const plusBtn = document.querySelector('.qty-plus');
 
 // 사진 경로(data-img)로 왼쪽 사진을 바꾼다
 function changeImage(imgSrc, alt) {
@@ -42,7 +45,7 @@ function changeImage(imgSrc, alt) {
   contactImg.alt = alt;
 }
 
-// 일반 케이크 : 고른 케이크 가격, 고른 케이크 사진
+// 일반 케이크 : 고른 케이크 가격 × 수량, 고른 케이크 사진
 // 주문제작 케이크 : 고른 크기 가격 + 모양 추가 금액, 주문제작 사진
 function updateOrder() {
   let total = 0;
@@ -54,7 +57,11 @@ function updateOrder() {
     changeImage(customPanel.dataset.img, customPanel.dataset.alt);
   } else {
     const cake = document.querySelector('input[name="cake"]:checked');
-    total = Number(cake.dataset.price);
+    let quantity = Number(quantityInput.value);
+    if (quantity < 1 || quantity > 10) {
+      quantity = 1; // 잘못된 수량이면 1개 기준으로 보여준다
+    }
+    total = Number(cake.dataset.price) * quantity;
     changeImage(cake.dataset.img, cake.dataset.alt);
   }
 
@@ -64,6 +71,24 @@ function updateOrder() {
 priceInputs.forEach(function (input) {
   input.addEventListener('change', updateOrder);
 });
+
+// ===== 수량 − / + 버튼 =====
+minusBtn.addEventListener('click', function () {
+  if (Number(quantityInput.value) > 1) {
+    quantityInput.value = Number(quantityInput.value) - 1;
+    updateOrder();
+  }
+});
+
+plusBtn.addEventListener('click', function () {
+  if (Number(quantityInput.value) < 10) {
+    quantityInput.value = Number(quantityInput.value) + 1;
+    updateOrder();
+  }
+});
+
+// 숫자를 직접 입력해도 금액을 다시 계산한다
+quantityInput.addEventListener('input', updateOrder);
 
 // ===== 케이크 예약 폼 검증 =====
 const form = document.querySelector('.contact-form');
@@ -152,6 +177,15 @@ function validateForm(event) {
     isValid = false;
   } else {
     clearError(designInput);
+  }
+
+  // 7. 수량 : 일반 케이크 칸에서는 1~10 사이의 정수여야 한다
+  const quantity = Number(quantityInput.value);
+  if (!customPanel.classList.contains('active') && (quantity < 1 || quantity > 10 || quantity % 1 !== 0)) {
+    showError(quantityInput, '수량은 1개부터 10개까지 입력해 주세요.');
+    isValid = false;
+  } else {
+    clearError(quantityInput);
   }
 
   // 모두 통과하면 완료 모달을 띄우고 폼을 비운다
