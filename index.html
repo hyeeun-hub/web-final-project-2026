@@ -11,9 +11,9 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11.1.14/swiper-bundle.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css">
-  <link rel="stylesheet" href="css/reset.css?v=1214">
-  <link rel="stylesheet" href="css/common.css?v=1214">
-  <link rel="stylesheet" href="css/main.css?v=1214">
+  <link rel="stylesheet" href="css/reset.css?v=1214b">
+  <link rel="stylesheet" href="css/common.css?v=1214b">
+  <link rel="stylesheet" href="css/main.css?v=1214b">
 </head>
 <body>
   <!-- 공통 헤더 -->
@@ -67,19 +67,40 @@
       </div>
     </section>
 
-    <!-- 섹션 2 : 브랜드 스토리 (왼쪽 라벨 + 오른쪽 큰 문장) -->
+    <!-- 히어로 아래 : 흘러가는 글자 띠 (장식용이라 화면 읽기 프로그램에서는 건너뛴다) -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track"><span>Fresh Baked Daily</span><span>Salt Bread</span><span>Slice Cake</span><span>Custom Cake</span><span>Jeju Aewol</span><span>Since 2019</span><span>Fresh Baked Daily</span><span>Salt Bread</span><span>Slice Cake</span><span>Custom Cake</span><span>Jeju Aewol</span><span>Since 2019</span></div>
+    </div>
+
+    <!-- 섹션 2 : 브랜드 스토리 (짙은 배경 + 큰 문장 + 회전하는 배지 + 숫자 카드 3개) -->
     <section class="story" id="story">
       <div class="inner story-inner">
-        <p class="section-sub" data-aos="fade-up">Brand Story</p>
-        <div class="story-text" data-aos="fade-up" data-aos-delay="100">
-          <h2 class="story-title">오늘의 오븐은 2019년, 골목 안 작은 가게에서 시작했습니다. 그날 구운 빵은 그날 모두 판매하고, 어제의 빵은 팔지 않는다는 약속을 지금도 지키고 있어요.</h2>
-          <p>국산 밀과 무항생제 우유, 직접 만든 천연 발효종만 사용합니다. 남은 빵은 다음 날 팔지 않고 지역 나눔 냉장고에 기부합니다.</p>
-          <ul class="story-point">
-            <li><strong>05:00</strong>매일 굽기 시작</li>
-            <li><strong>100%</strong>국산 밀 사용</li>
-            <li><strong>0</strong>어제 구운 빵 판매</li>
-          </ul>
+        <div class="story-head" data-aos="fade-up">
+          <p class="section-sub">Brand Story · Since 2019</p>
+          <h2 class="story-title">어제의 빵은<br><em>팔지 않습니다.</em></h2>
         </div>
+
+        <!-- 천천히 도는 동그란 배지 (장식) -->
+        <div class="story-badge" aria-hidden="true">
+          <svg viewBox="0 0 200 200">
+            <defs>
+              <path id="badge-circle" d="M100,100 m-76,0 a76,76 0 1,1 152,0 a76,76 0 1,1 -152,0"/>
+            </defs>
+            <text><textPath href="#badge-circle">FRESH BAKED DAILY · TODAY'S OVEN · JEJU ·</textPath></text>
+          </svg>
+          <span class="badge-center">2019</span>
+        </div>
+
+        <div class="story-text" data-aos="fade-up" data-aos-delay="100">
+          <p class="story-lead">오늘의 오븐은 2019년, 제주 애월의 골목 안 작은 가게에서 시작했습니다. 그날 구운 빵은 그날 모두 판매한다는 약속을 지금도 지키고 있어요.</p>
+          <p>국산 밀과 무항생제 우유, 직접 만든 천연 발효종만 사용합니다. 남은 빵은 다음 날 팔지 않고 지역 나눔 냉장고에 기부합니다.</p>
+        </div>
+
+        <ul class="story-point">
+          <li data-aos="fade-up"><strong>05:00</strong><span>매일 굽기 시작</span><p>해가 뜨기 전부터 그날 팔 빵을 굽습니다.</p></li>
+          <li data-aos="fade-up" data-aos-delay="100"><strong>100%</strong><span>국산 밀 사용</span><p>우리 밀로만 반죽해 속이 편안합니다.</p></li>
+          <li data-aos="fade-up" data-aos-delay="200"><strong>0</strong><span>어제 구운 빵 판매</span><p>남은 빵은 나눔 냉장고로 보냅니다.</p></li>
+        </ul>
       </div>
     </section>
 
@@ -201,7 +222,7 @@
               <p class="menu-num">(09)</p>
               <button type="button" class="menu-more" aria-label="주문제작 케이크 자세히 보기">↗</button>
             </div>
-            <img src="images/menu/custom-cake.png" alt="알록달록한 스프링클로 꾸민 케이크 한 조각">
+            <img src="images/menu/custom-cake-heart.png" alt="검은 판 위에 happy birthday 레터링을 올린 하늘색 하트 케이크">
             <h3 class="menu-name">주문제작 케이크</h3>
             <p class="menu-desc">도시락 케이크부터 1호 · 2호까지 크기와 모양(원형 · 사각 · 하트 · 원하는 모양)을 고르고, 레터링과 디자인 시안을 보내 주시면 하나뿐인 케이크를 만들어 드립니다.</p>
             <p class="menu-price">18,000원~</p>
@@ -312,7 +333,7 @@
 
   <script src="https://cdn.jsdelivr.net/npm/swiper@11.1.14/swiper-bundle.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
-  <script src="js/common.js?v=1214"></script>
-  <script src="js/main.js?v=1214"></script>
+  <script src="js/common.js?v=1214b"></script>
+  <script src="js/main.js?v=1214b"></script>
 </body>
 </html>
