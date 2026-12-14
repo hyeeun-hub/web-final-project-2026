@@ -4,6 +4,7 @@ const modalImg = menuModal.querySelector('.modal-img');
 const modalTitle = menuModal.querySelector('.modal-title');
 const modalDesc = menuModal.querySelector('.modal-desc');
 const modalPrice = menuModal.querySelector('.modal-price');
+const modalOptions = menuModal.querySelector('.modal-options');
 const moreBtns = document.querySelectorAll('.menu-more');
 
 // '자세히 보기' 버튼을 누르면, 그 버튼이 들어 있는 카드의 내용을 모달에 채우고 연다
@@ -18,7 +19,42 @@ moreBtns.forEach(function (btn) {
     modalDesc.textContent = card.querySelector('.menu-desc').textContent;
     modalPrice.textContent = card.querySelector('.menu-price').textContent;
 
+    // 맛 · 종류 목록이 있는 카드(소금빵 등)는 목록을 모달에 복사해서 보여준다
+    const options = card.querySelector('.menu-options');
+    if (options) {
+      modalOptions.innerHTML = options.innerHTML;
+      modalOptions.classList.add('show');
+    } else {
+      modalOptions.innerHTML = '';
+      modalOptions.classList.remove('show');
+    }
+
     openModal(menuModal);
+  });
+});
+
+// ===== 메뉴 종류별 탭 =====
+const menuTabs = document.querySelectorAll('.menu-tab');
+const menuCards = document.querySelectorAll('.menu-card');
+
+// 탭을 누르면 그 탭의 종류(data-category)와 같은 카드만 보여주고 나머지는 숨긴다
+menuTabs.forEach(function (tab) {
+  tab.addEventListener('click', function () {
+    menuTabs.forEach(function (item) {
+      item.classList.remove('active');
+    });
+    tab.classList.add('active');
+
+    const category = tab.dataset.category;
+    menuCards.forEach(function (card) {
+      if (category === 'all' || card.dataset.category === category) {
+        card.classList.remove('hide');
+      } else {
+        card.classList.add('hide');
+      }
+    });
+
+    AOS.refresh(); // 카드 위치가 바뀌었으니 스크롤 애니메이션 위치를 다시 계산한다
   });
 });
 
