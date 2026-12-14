@@ -179,27 +179,6 @@ body {
   display: none;
 }
 
-/* ===== 푸터 ===== */
-.footer {
-  padding: 64px 0 48px;
-  border-top: 1px solid var(--border);
-  font-size: 14px;
-  color: var(--text-sub);
-}
-
-.footer-logo {
-  margin-bottom: 16px;
-  font-family: var(--font-serif);
-  font-size: 40px;
-  line-height: 1.2;
-  color: var(--text);
-}
-
-.copyright {
-  margin-top: 24px;
-  font-size: 13px;
-}
-
 /* ===== 모달 ===== */
 .modal {
   display: none;
@@ -420,10 +399,6 @@ body {
 
   .menu-btn.active span:nth-child(3) {
     transform: translateY(-8px) rotate(-45deg);
-  }
-
-  .footer-logo {
-    font-size: 32px;
   }
 
   .modal-img {
