@@ -180,6 +180,34 @@
   background-color: var(--bg-sub); /* 앞뒤 섹션과 배경색을 달리해 경계를 보이게 한다 */
 }
 
+/* 종류별 탭 버튼 */
+.menu-tabs {
+  margin-bottom: 28px;
+}
+
+.menu-tab {
+  margin-right: 6px;
+  padding: 10px 20px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-sub);
+  background-color: var(--card);
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.menu-tab.active {
+  border-color: var(--btn-bg);
+  color: var(--btn-text);
+  background-color: var(--btn-bg);
+}
+
+/* 고른 종류가 아닌 카드는 숨긴다 */
+.menu-card.hide {
+  display: none;
+}
+
 .menu-list {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -255,7 +283,8 @@
 }
 
 /* 카드에서는 설명을 숨기고, 모달에서만 보여준다 */
-.menu-desc {
+.menu-desc,
+.menu-options {
   display: none;
 }
 
