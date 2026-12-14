@@ -25,7 +25,7 @@ moreBtns.forEach(function (btn) {
 // ===== 오늘의 추천 : 요일마다 다른 메뉴 보여주기 =====
 // 배열 순서 = 요일 번호 (0 일요일 ~ 6 토요일)
 const todayPicks = [
-  { name: '딸기 생크림 케이크', price: '38,000원', img: 'images/menu/strawberry-cake.png', alt: '딸기를 올린 분홍빛 딸기 생크림 케이크 한 조각' },
+  { name: '딸기 생크림 케이크', price: '7,000원 (1조각)', img: 'images/menu/strawberry-cake.png', alt: '딸기를 올린 분홍빛 딸기 생크림 케이크 한 조각' },
   { name: '우유식빵', price: '6,500원', img: 'images/menu/milk-bread.png', alt: '가지런히 썰어 놓은 하얀 식빵' },
   { name: '앙버터 소금빵', price: '4,200원', img: 'images/menu/salt-bread.png', alt: '결이 살아 있는 노릇한 버터 빵' },
   { name: '요거트과일모찌', price: '4,500원', img: 'images/menu/fruit-mochi.png', alt: '흰 접시에 담긴 과일 모찌, 단면에 딸기 · 망고 · 귤 · 키위가 보인다' },
