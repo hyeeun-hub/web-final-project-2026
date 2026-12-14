@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="오늘의 오븐 케이크 주문 예약 페이지입니다. 픽업 희망일을 골라 예약을 신청하세요.">
-  <title>케이크 예약 | 오늘의 오븐</title>
+  <meta name="description" content="오늘의 오븐 케이크 · 빵 픽업 예약 페이지입니다. 픽업 희망일을 골라 예약을 신청하세요.">
+  <title>픽업 예약 | 오늘의 오븐</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&amp;family=Gowun+Batang:wght@700&amp;display=swap">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.css">
-  <link rel="stylesheet" href="css/reset.css">
-  <link rel="stylesheet" href="css/common.css">
-  <link rel="stylesheet" href="css/contact.css">
+  <link rel="stylesheet" href="css/reset.css?v=1214">
+  <link rel="stylesheet" href="css/common.css?v=1214">
+  <link rel="stylesheet" href="css/contact.css?v=1214">
 </head>
 <body>
   <!-- 공통 헤더 -->
@@ -42,34 +42,35 @@
       <div class="inner contact-inner">
         <!-- 왼쪽 : 예약 안내 -->
         <div class="contact-intro">
-          <p class="section-sub">Cake Order</p>
-          <h2 class="section-title">케이크 주문 예약</h2>
-          <p class="contact-text">생일, 기념일, 감사한 날을 위한 케이크를 미리 예약하세요. 예약하신 날짜에 맞춰 당일 아침에 만들어 드리고, 함께 받아 가실 빵과 디저트도 같이 준비해 둡니다.</p>
-          <!-- 오른쪽 폼에서 고른 케이크에 맞춰 사진이 바뀐다 -->
+          <p class="section-sub">Pickup Order</p>
+          <h2 class="section-title">픽업 주문 예약</h2>
+          <p class="contact-text">조각 케이크, 주문제작 케이크, 빵 · 디저트를 미리 예약하세요. 예약하신 날짜에 맞춰 당일 아침에 만들어 드립니다.</p>
+          <!-- 오른쪽 폼에서 고른 메뉴에 맞춰 사진이 바뀐다 -->
           <img src="images/menu/strawberry-cake.png" alt="딸기를 올린 분홍빛 딸기 생크림 케이크 한 조각" class="contact-img">
           <ul class="contact-notice">
             <li>케이크는 픽업일 기준 <strong>3일 전</strong>까지 예약할 수 있습니다.</li>
             <li>주문제작 케이크는 크기와 모양을 고르고, 원하는 레터링과 디자인 시안을 보내 주세요.</li>
-            <li>소금빵 · 식빵 · 디저트도 케이크와 같은 날 함께 픽업하도록 예약할 수 있습니다.</li>
+            <li>빵 · 디저트는 '빵 · 디저트' 탭에서 따로 예약할 수 있습니다.</li>
             <li>예약 확인은 입력하신 연락처로 하루 안에 안내해 드립니다.</li>
             <li>픽업 시간은 오전 11시부터 오후 7시까지입니다.</li>
           </ul>
         </div>
 
-        <!-- 오른쪽 : 예약 폼 (1 케이크 → 2 빵 · 디저트 → 3 픽업 → 4 주문자 정보 순서) -->
+        <!-- 오른쪽 : 예약 폼 (1 메뉴 → 2 픽업 → 3 주문자 정보 순서) -->
         <form class="contact-form" novalidate>
-          <!-- 1단계 : 케이크 고르기 -->
+          <!-- 1단계 : 메뉴 고르기 (조각 케이크 / 주문제작 케이크 / 빵 · 디저트 중 하나) -->
           <div class="form-section">
-            <h3 class="form-step"><span class="step-num">1</span>케이크 고르기</h3>
+            <h3 class="form-step"><span class="step-num">1</span>메뉴 고르기</h3>
 
             <!-- 예약 종류 탭 : 누른 탭의 칸만 보여준다 -->
             <div class="order-tabs">
-              <button type="button" class="order-tab active">일반 케이크</button>
+              <button type="button" class="order-tab active">조각 케이크</button>
               <button type="button" class="order-tab">주문제작 케이크</button>
+              <button type="button" class="order-tab">빵 · 디저트</button>
             </div>
 
-            <!-- 칸 1 : 일반 케이크 -->
-            <fieldset class="order-panel active">
+            <!-- 칸 1 : 조각 케이크 -->
+            <fieldset class="order-panel cake-panel active">
               <legend>케이크 종류</legend>
               <div class="option-list cake-list">
                 <label class="option"><input type="radio" name="cake" value="strawberry" data-price="7000" data-img="images/menu/strawberry-cake.png" data-alt="딸기를 올린 분홍빛 딸기 생크림 케이크 한 조각" checked><span>딸기 생크림<small>1조각 · 7,000원</small></span></label>
@@ -89,7 +90,7 @@
             </fieldset>
 
             <!-- 칸 2 : 주문제작 케이크 (data-img : 이 칸을 열면 왼쪽에 보여줄 사진 경로) -->
-            <div class="order-panel" data-img="images/menu/custom-cake.png" data-alt="알록달록한 스프링클로 꾸민 케이크 한 조각">
+            <div class="order-panel custom-panel" data-img="images/menu/custom-cake.png" data-alt="알록달록한 스프링클로 꾸민 케이크 한 조각">
               <fieldset class="form-group">
                 <legend>크기</legend>
                 <div class="option-list size-list">
@@ -121,132 +122,130 @@
                 <p class="error-msg"></p>
               </div>
             </div>
+
+            <!-- 칸 3 : 빵 · 디저트 (원하는 메뉴의 개수를 정한다) -->
+            <div class="order-panel bread-panel" data-img="images/menu/salt-bread.png" data-alt="결이 살아 있는 노릇한 버터 빵">
+              <p class="form-help bread-help">받아 가실 빵과 디저트의 개수를 정해 주세요. 메뉴마다 최대 10개까지 예약할 수 있어요.</p>
+              <fieldset class="bread-group">
+                <legend>소금빵</legend>
+                <ul class="bread-list">
+                  <li class="bread-item">
+                    <label for="bread-salt-basic">기본 소금빵<small>3,000원</small></label>
+                    <div class="bread-qty">
+                      <button type="button" class="qty-btn qty-minus" aria-label="기본 소금빵 1개 빼기">−</button>
+                      <input type="number" id="bread-salt-basic" name="bread-salt-basic" class="quantity-input" value="0" min="0" max="10" data-price="3000">
+                      <button type="button" class="qty-btn qty-plus" aria-label="기본 소금빵 1개 더하기">+</button>
+                    </div>
+                  </li>
+                  <li class="bread-item">
+                    <label for="bread-salt-anbutter">앙버터 소금빵<small>4,200원</small></label>
+                    <div class="bread-qty">
+                      <button type="button" class="qty-btn qty-minus" aria-label="앙버터 소금빵 1개 빼기">−</button>
+                      <input type="number" id="bread-salt-anbutter" name="bread-salt-anbutter" class="quantity-input" value="0" min="0" max="10" data-price="4200">
+                      <button type="button" class="qty-btn qty-plus" aria-label="앙버터 소금빵 1개 더하기">+</button>
+                    </div>
+                  </li>
+                  <li class="bread-item">
+                    <label for="bread-salt-garlic">마늘 소금빵<small>3,500원</small></label>
+                    <div class="bread-qty">
+                      <button type="button" class="qty-btn qty-minus" aria-label="마늘 소금빵 1개 빼기">−</button>
+                      <input type="number" id="bread-salt-garlic" name="bread-salt-garlic" class="quantity-input" value="0" min="0" max="10" data-price="3500">
+                      <button type="button" class="qty-btn qty-plus" aria-label="마늘 소금빵 1개 더하기">+</button>
+                    </div>
+                  </li>
+                  <li class="bread-item">
+                    <label for="bread-salt-cheese">쪽파크림치즈 소금빵<small>3,800원</small></label>
+                    <div class="bread-qty">
+                      <button type="button" class="qty-btn qty-minus" aria-label="쪽파크림치즈 소금빵 1개 빼기">−</button>
+                      <input type="number" id="bread-salt-cheese" name="bread-salt-cheese" class="quantity-input" value="0" min="0" max="10" data-price="3800">
+                      <button type="button" class="qty-btn qty-plus" aria-label="쪽파크림치즈 소금빵 1개 더하기">+</button>
+                    </div>
+                  </li>
+                  <li class="bread-item">
+                    <label for="bread-salt-choco">초코 소금빵<small>3,500원</small></label>
+                    <div class="bread-qty">
+                      <button type="button" class="qty-btn qty-minus" aria-label="초코 소금빵 1개 빼기">−</button>
+                      <input type="number" id="bread-salt-choco" name="bread-salt-choco" class="quantity-input" value="0" min="0" max="10" data-price="3500">
+                      <button type="button" class="qty-btn qty-plus" aria-label="초코 소금빵 1개 더하기">+</button>
+                    </div>
+                  </li>
+                </ul>
+              </fieldset>
+
+              <fieldset class="bread-group">
+                <legend>식빵 · 롤</legend>
+                <ul class="bread-list">
+                  <li class="bread-item">
+                    <label for="bread-milk-bread">우유식빵<small>6,500원</small></label>
+                    <div class="bread-qty">
+                      <button type="button" class="qty-btn qty-minus" aria-label="우유식빵 1개 빼기">−</button>
+                      <input type="number" id="bread-milk-bread" name="bread-milk-bread" class="quantity-input" value="0" min="0" max="10" data-price="6500">
+                      <button type="button" class="qty-btn qty-plus" aria-label="우유식빵 1개 더하기">+</button>
+                    </div>
+                  </li>
+                  <li class="bread-item">
+                    <label for="bread-cinnamon-roll">시나몬롤<small>4,800원</small></label>
+                    <div class="bread-qty">
+                      <button type="button" class="qty-btn qty-minus" aria-label="시나몬롤 1개 빼기">−</button>
+                      <input type="number" id="bread-cinnamon-roll" name="bread-cinnamon-roll" class="quantity-input" value="0" min="0" max="10" data-price="4800">
+                      <button type="button" class="qty-btn qty-plus" aria-label="시나몬롤 1개 더하기">+</button>
+                    </div>
+                  </li>
+                </ul>
+              </fieldset>
+
+              <fieldset class="bread-group">
+                <legend>디저트</legend>
+                <ul class="bread-list">
+                  <li class="bread-item">
+                    <label for="bread-brownie">초코 브라우니<small>3,800원</small></label>
+                    <div class="bread-qty">
+                      <button type="button" class="qty-btn qty-minus" aria-label="초코 브라우니 1개 빼기">−</button>
+                      <input type="number" id="bread-brownie" name="bread-brownie" class="quantity-input" value="0" min="0" max="10" data-price="3800">
+                      <button type="button" class="qty-btn qty-plus" aria-label="초코 브라우니 1개 더하기">+</button>
+                    </div>
+                  </li>
+                  <li class="bread-item">
+                    <label for="bread-mochi-strawberry">딸기 요거트모찌<small>4,500원</small></label>
+                    <div class="bread-qty">
+                      <button type="button" class="qty-btn qty-minus" aria-label="딸기 요거트모찌 1개 빼기">−</button>
+                      <input type="number" id="bread-mochi-strawberry" name="bread-mochi-strawberry" class="quantity-input" value="0" min="0" max="10" data-price="4500">
+                      <button type="button" class="qty-btn qty-plus" aria-label="딸기 요거트모찌 1개 더하기">+</button>
+                    </div>
+                  </li>
+                  <li class="bread-item">
+                    <label for="bread-mochi-mango">망고 요거트모찌<small>4,800원</small></label>
+                    <div class="bread-qty">
+                      <button type="button" class="qty-btn qty-minus" aria-label="망고 요거트모찌 1개 빼기">−</button>
+                      <input type="number" id="bread-mochi-mango" name="bread-mochi-mango" class="quantity-input" value="0" min="0" max="10" data-price="4800">
+                      <button type="button" class="qty-btn qty-plus" aria-label="망고 요거트모찌 1개 더하기">+</button>
+                    </div>
+                  </li>
+                  <li class="bread-item">
+                    <label for="bread-mochi-blueberry">블루베리 요거트모찌<small>4,800원</small></label>
+                    <div class="bread-qty">
+                      <button type="button" class="qty-btn qty-minus" aria-label="블루베리 요거트모찌 1개 빼기">−</button>
+                      <input type="number" id="bread-mochi-blueberry" name="bread-mochi-blueberry" class="quantity-input" value="0" min="0" max="10" data-price="4800">
+                      <button type="button" class="qty-btn qty-plus" aria-label="블루베리 요거트모찌 1개 더하기">+</button>
+                    </div>
+                  </li>
+                  <li class="bread-item">
+                    <label for="bread-tiramisu">티라미수<small>6,500원</small></label>
+                    <div class="bread-qty">
+                      <button type="button" class="qty-btn qty-minus" aria-label="티라미수 1개 빼기">−</button>
+                      <input type="number" id="bread-tiramisu" name="bread-tiramisu" class="quantity-input" value="0" min="0" max="10" data-price="6500">
+                      <button type="button" class="qty-btn qty-plus" aria-label="티라미수 1개 더하기">+</button>
+                    </div>
+                  </li>
+                </ul>
+              </fieldset>
+              <p class="error-msg bread-error"></p>
+            </div>
           </div>
 
-          <!-- 2단계 : 함께 픽업할 빵 · 디저트 (선택, 0개면 주문하지 않음) -->
+          <!-- 2단계 : 픽업 날짜 · 시간 -->
           <div class="form-section">
-            <h3 class="form-step"><span class="step-num">2</span>빵 · 디저트 함께 픽업 <small class="step-option">(선택)</small></h3>
-            <p class="form-help bread-help">케이크와 같은 날 함께 받아 가실 빵을 골라 주세요. 필요 없으면 0개로 두시면 됩니다.</p>
-
-            <fieldset class="bread-group">
-              <legend>소금빵</legend>
-              <ul class="bread-list">
-                <li class="bread-item">
-                  <label for="bread-salt-basic">기본 소금빵<small>3,000원</small></label>
-                  <div class="bread-qty">
-                    <button type="button" class="qty-btn qty-minus" aria-label="기본 소금빵 1개 빼기">−</button>
-                    <input type="number" id="bread-salt-basic" name="bread-salt-basic" class="quantity-input" value="0" min="0" max="10" data-price="3000">
-                    <button type="button" class="qty-btn qty-plus" aria-label="기본 소금빵 1개 더하기">+</button>
-                  </div>
-                </li>
-                <li class="bread-item">
-                  <label for="bread-salt-anbutter">앙버터 소금빵<small>4,200원</small></label>
-                  <div class="bread-qty">
-                    <button type="button" class="qty-btn qty-minus" aria-label="앙버터 소금빵 1개 빼기">−</button>
-                    <input type="number" id="bread-salt-anbutter" name="bread-salt-anbutter" class="quantity-input" value="0" min="0" max="10" data-price="4200">
-                    <button type="button" class="qty-btn qty-plus" aria-label="앙버터 소금빵 1개 더하기">+</button>
-                  </div>
-                </li>
-                <li class="bread-item">
-                  <label for="bread-salt-garlic">마늘 소금빵<small>3,500원</small></label>
-                  <div class="bread-qty">
-                    <button type="button" class="qty-btn qty-minus" aria-label="마늘 소금빵 1개 빼기">−</button>
-                    <input type="number" id="bread-salt-garlic" name="bread-salt-garlic" class="quantity-input" value="0" min="0" max="10" data-price="3500">
-                    <button type="button" class="qty-btn qty-plus" aria-label="마늘 소금빵 1개 더하기">+</button>
-                  </div>
-                </li>
-                <li class="bread-item">
-                  <label for="bread-salt-cheese">쪽파크림치즈 소금빵<small>3,800원</small></label>
-                  <div class="bread-qty">
-                    <button type="button" class="qty-btn qty-minus" aria-label="쪽파크림치즈 소금빵 1개 빼기">−</button>
-                    <input type="number" id="bread-salt-cheese" name="bread-salt-cheese" class="quantity-input" value="0" min="0" max="10" data-price="3800">
-                    <button type="button" class="qty-btn qty-plus" aria-label="쪽파크림치즈 소금빵 1개 더하기">+</button>
-                  </div>
-                </li>
-                <li class="bread-item">
-                  <label for="bread-salt-choco">초코 소금빵<small>3,500원</small></label>
-                  <div class="bread-qty">
-                    <button type="button" class="qty-btn qty-minus" aria-label="초코 소금빵 1개 빼기">−</button>
-                    <input type="number" id="bread-salt-choco" name="bread-salt-choco" class="quantity-input" value="0" min="0" max="10" data-price="3500">
-                    <button type="button" class="qty-btn qty-plus" aria-label="초코 소금빵 1개 더하기">+</button>
-                  </div>
-                </li>
-              </ul>
-            </fieldset>
-
-            <fieldset class="bread-group">
-              <legend>식빵 · 롤</legend>
-              <ul class="bread-list">
-                <li class="bread-item">
-                  <label for="bread-milk-bread">우유식빵<small>6,500원</small></label>
-                  <div class="bread-qty">
-                    <button type="button" class="qty-btn qty-minus" aria-label="우유식빵 1개 빼기">−</button>
-                    <input type="number" id="bread-milk-bread" name="bread-milk-bread" class="quantity-input" value="0" min="0" max="10" data-price="6500">
-                    <button type="button" class="qty-btn qty-plus" aria-label="우유식빵 1개 더하기">+</button>
-                  </div>
-                </li>
-                <li class="bread-item">
-                  <label for="bread-cinnamon-roll">시나몬롤<small>4,800원</small></label>
-                  <div class="bread-qty">
-                    <button type="button" class="qty-btn qty-minus" aria-label="시나몬롤 1개 빼기">−</button>
-                    <input type="number" id="bread-cinnamon-roll" name="bread-cinnamon-roll" class="quantity-input" value="0" min="0" max="10" data-price="4800">
-                    <button type="button" class="qty-btn qty-plus" aria-label="시나몬롤 1개 더하기">+</button>
-                  </div>
-                </li>
-              </ul>
-            </fieldset>
-
-            <fieldset class="bread-group">
-              <legend>디저트</legend>
-              <ul class="bread-list">
-                <li class="bread-item">
-                  <label for="bread-brownie">초코 브라우니<small>3,800원</small></label>
-                  <div class="bread-qty">
-                    <button type="button" class="qty-btn qty-minus" aria-label="초코 브라우니 1개 빼기">−</button>
-                    <input type="number" id="bread-brownie" name="bread-brownie" class="quantity-input" value="0" min="0" max="10" data-price="3800">
-                    <button type="button" class="qty-btn qty-plus" aria-label="초코 브라우니 1개 더하기">+</button>
-                  </div>
-                </li>
-                <li class="bread-item">
-                  <label for="bread-mochi-strawberry">딸기 요거트모찌<small>4,500원</small></label>
-                  <div class="bread-qty">
-                    <button type="button" class="qty-btn qty-minus" aria-label="딸기 요거트모찌 1개 빼기">−</button>
-                    <input type="number" id="bread-mochi-strawberry" name="bread-mochi-strawberry" class="quantity-input" value="0" min="0" max="10" data-price="4500">
-                    <button type="button" class="qty-btn qty-plus" aria-label="딸기 요거트모찌 1개 더하기">+</button>
-                  </div>
-                </li>
-                <li class="bread-item">
-                  <label for="bread-mochi-mango">망고 요거트모찌<small>4,800원</small></label>
-                  <div class="bread-qty">
-                    <button type="button" class="qty-btn qty-minus" aria-label="망고 요거트모찌 1개 빼기">−</button>
-                    <input type="number" id="bread-mochi-mango" name="bread-mochi-mango" class="quantity-input" value="0" min="0" max="10" data-price="4800">
-                    <button type="button" class="qty-btn qty-plus" aria-label="망고 요거트모찌 1개 더하기">+</button>
-                  </div>
-                </li>
-                <li class="bread-item">
-                  <label for="bread-mochi-blueberry">블루베리 요거트모찌<small>4,800원</small></label>
-                  <div class="bread-qty">
-                    <button type="button" class="qty-btn qty-minus" aria-label="블루베리 요거트모찌 1개 빼기">−</button>
-                    <input type="number" id="bread-mochi-blueberry" name="bread-mochi-blueberry" class="quantity-input" value="0" min="0" max="10" data-price="4800">
-                    <button type="button" class="qty-btn qty-plus" aria-label="블루베리 요거트모찌 1개 더하기">+</button>
-                  </div>
-                </li>
-                <li class="bread-item">
-                  <label for="bread-tiramisu">티라미수<small>6,500원</small></label>
-                  <div class="bread-qty">
-                    <button type="button" class="qty-btn qty-minus" aria-label="티라미수 1개 빼기">−</button>
-                    <input type="number" id="bread-tiramisu" name="bread-tiramisu" class="quantity-input" value="0" min="0" max="10" data-price="6500">
-                    <button type="button" class="qty-btn qty-plus" aria-label="티라미수 1개 더하기">+</button>
-                  </div>
-                </li>
-              </ul>
-            </fieldset>
-            <p class="error-msg bread-error"></p>
-          </div>
-
-          <!-- 3단계 : 픽업 날짜 · 시간 -->
-          <div class="form-section">
-            <h3 class="form-step"><span class="step-num">3</span>픽업 날짜 · 시간</h3>
+            <h3 class="form-step"><span class="step-num">2</span>픽업 날짜 · 시간</h3>
 
             <div class="form-group">
               <label for="pickup-date">픽업 날짜 <span class="required">*</span></label>
@@ -271,9 +270,9 @@
             </fieldset>
           </div>
 
-          <!-- 4단계 : 주문자 정보 -->
+          <!-- 3단계 : 주문자 정보 -->
           <div class="form-section">
-            <h3 class="form-step"><span class="step-num">4</span>주문자 정보</h3>
+            <h3 class="form-step"><span class="step-num">3</span>주문자 정보</h3>
 
             <div class="form-group">
               <label for="name">이름 <span class="required">*</span></label>
@@ -330,7 +329,7 @@
 
   <script src="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/l10n/ko.js"></script>
-  <script src="js/common.js"></script>
-  <script src="js/contact.js"></script>
+  <script src="js/common.js?v=1214"></script>
+  <script src="js/contact.js?v=1214"></script>
 </body>
 </html>
