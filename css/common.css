@@ -270,7 +270,7 @@ body {
 
 .modal-options li {
   display: flex;
-  justify-content: space-between; /* 이름은 왼쪽, 가격은 오른쪽 끝 */
+  align-items: center;
   padding: 10px 0;
   border-bottom: 1px solid var(--border);
   font-size: 15px;
@@ -281,7 +281,17 @@ body {
 }
 
 .modal-options span {
+  margin-left: auto; /* 가격은 오른쪽 끝으로 */
   font-weight: 600;
+}
+
+/* 맛별 동그란 사진 (소금빵) */
+.modal-options img {
+  width: 52px;
+  height: 52px;
+  margin-right: 12px;
+  border-radius: 50%;
+  object-fit: cover;
 }
 
 .modal-price {
