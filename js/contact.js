@@ -32,9 +32,10 @@ orderTabs.forEach(function (tab, index) {
   });
 });
 
-// ===== 예상 금액 + 왼쪽 케이크 사진 =====
+// ===== 예상 금액 + 왼쪽 메뉴 포스터 =====
 const totalPrice = document.querySelector('.total-price');
-const contactImg = document.querySelector('.contact-img');
+const posterSets = document.querySelectorAll('.poster-set');
+const posterCakes = document.querySelectorAll('.poster-cake');
 const priceInputs = document.querySelectorAll('.order-panel input[type="radio"]');
 const quantityInput = document.querySelector('#quantity');
 const minusBtn = document.querySelector('.quantity-group .qty-minus');
@@ -43,16 +44,21 @@ const breadItems = document.querySelectorAll('.bread-item');
 const breadInputs = document.querySelectorAll('.bread-item input');
 const breadError = document.querySelector('.bread-error');
 
-// 사진 경로(data-img)로 왼쪽 사진을 바꾼다
-function changeImage(imgSrc, alt) {
-  contactImg.src = imgSrc;
-  contactImg.alt = alt;
+// 포스터 중 data-set 이름이 같은 것만 보여준다 (cake / custom / bread)
+function showPoster(name) {
+  posterSets.forEach(function (set) {
+    if (set.dataset.set === name) {
+      set.classList.add('show');
+    } else {
+      set.classList.remove('show');
+    }
+  });
 }
 
 // 지금 열린 칸(탭)의 메뉴만 계산한다
-// 조각 케이크 : 고른 케이크 가격 × 수량, 고른 케이크 사진
-// 주문제작 케이크 : 고른 크기 가격 + 모양 추가 금액, 주문제작 사진
-// 빵 · 디저트 : 메뉴마다 가격 × 개수를 모두 더한 값, 빵 사진
+// 조각 케이크 : 고른 케이크 가격 × 수량, 케이크 포스터 (고른 케이크를 크게)
+// 주문제작 케이크 : 고른 크기 가격 + 모양 추가 금액, 주문제작 포스터
+// 빵 · 디저트 : 메뉴마다 가격 × 개수를 모두 더한 값, 빵 포스터
 function updateOrder() {
   let total = 0;
 
@@ -63,12 +69,12 @@ function updateOrder() {
         total = total + Number(input.dataset.price) * count;
       }
     });
-    changeImage(breadPanel.dataset.img, breadPanel.dataset.alt);
+    showPoster('bread');
   } else if (customPanel.classList.contains('active')) {
     const size = customPanel.querySelector('input[name="size"]:checked');
     const shape = customPanel.querySelector('input[name="shape"]:checked');
     total = Number(size.dataset.price) + Number(shape.dataset.price);
-    changeImage(customPanel.dataset.img, customPanel.dataset.alt);
+    showPoster('custom');
   } else {
     const cake = document.querySelector('input[name="cake"]:checked');
     let quantity = Number(quantityInput.value);
@@ -76,7 +82,14 @@ function updateOrder() {
       quantity = 1; // 잘못된 수량이면 1개 기준으로 보여준다
     }
     total = Number(cake.dataset.price) * quantity;
-    changeImage(cake.dataset.img, cake.dataset.alt);
+    showPoster('cake');
+    posterCakes.forEach(function (img) {
+      if (img.dataset.cake === cake.value) {
+        img.classList.add('pick');
+      } else {
+        img.classList.remove('pick');
+      }
+    });
   }
 
   totalPrice.textContent = total.toLocaleString() + '원';
