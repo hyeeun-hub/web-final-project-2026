@@ -190,15 +190,9 @@ fieldset {
   margin: 0;
 }
 
-/* ===== 2단계 : 함께 픽업할 빵 · 디저트 ===== */
-.step-option {
-  font-size: 14px;
-  font-weight: 400;
-  color: var(--text-sub);
-}
-
+/* ===== 빵 · 디저트 칸 ===== */
 .bread-help {
-  margin-top: -10px;
+  margin-top: 0;
   margin-bottom: 18px;
 }
 
@@ -273,7 +267,7 @@ fieldset {
 /* ===== 예약 종류 탭 ===== */
 .order-tabs {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(3, 1fr);
   margin-bottom: 20px;
   padding: 4px;
   border-radius: 999px;
@@ -446,5 +440,11 @@ fieldset {
   .option span {
     padding: 10px 4px;
     font-size: 14px;
+  }
+
+  /* 탭 3개가 한 줄에 들어가도록 글씨를 줄인다 */
+  .order-tab {
+    padding: 10px 2px;
+    font-size: 13px;
   }
 }
