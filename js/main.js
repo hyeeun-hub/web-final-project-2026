@@ -17,16 +17,17 @@ moreBtns.forEach(function (btn) {
     modalImg.alt = cardImg.alt;
     modalTitle.textContent = card.querySelector('.menu-name').textContent;
     modalDesc.textContent = card.querySelector('.menu-desc').textContent;
-    modalPrice.textContent = card.querySelector('.menu-price').textContent;
 
-    // 맛 · 종류 목록이 있는 카드(소금빵 등)는 목록을 모달에 복사해서 보여준다
+    // 맛 · 종류 목록이 있는 카드(소금빵 등)는 가격 대신 목록을 모달에 복사해서 보여준다
     const options = card.querySelector('.menu-options');
     if (options) {
       modalOptions.innerHTML = options.innerHTML;
       modalOptions.classList.add('show');
+      modalPrice.textContent = '';
     } else {
       modalOptions.innerHTML = '';
       modalOptions.classList.remove('show');
+      modalPrice.textContent = card.querySelector('.menu-price').textContent;
     }
 
     openModal(menuModal);
