@@ -11,10 +11,11 @@ const datePicker = flatpickr('#pickup-date', {
   disableMobile: true // 모바일에서도 같은 달력을 사용한다
 });
 
-// ===== 예약 종류 탭 (일반 케이크 / 주문제작 케이크) =====
+// ===== 예약 종류 탭 (조각 케이크 / 주문제작 케이크 / 빵 · 디저트) =====
 const orderTabs = document.querySelectorAll('.order-tab');
 const orderPanels = document.querySelectorAll('.order-panel');
-const customPanel = orderPanels[1]; // 두 번째 칸 = 주문제작 케이크
+const customPanel = document.querySelector('.custom-panel'); // 주문제작 케이크 칸
+const breadPanel = document.querySelector('.bread-panel'); // 빵 · 디저트 칸
 
 // 탭을 누르면 모든 탭·칸의 active를 지우고, 누른 탭과 같은 순서의 칸에만 active를 붙인다
 orderTabs.forEach(function (tab, index) {
@@ -48,13 +49,22 @@ function changeImage(imgSrc, alt) {
   contactImg.alt = alt;
 }
 
-// 일반 케이크 : 고른 케이크 가격 × 수량, 고른 케이크 사진
+// 지금 열린 칸(탭)의 메뉴만 계산한다
+// 조각 케이크 : 고른 케이크 가격 × 수량, 고른 케이크 사진
 // 주문제작 케이크 : 고른 크기 가격 + 모양 추가 금액, 주문제작 사진
-// 마지막에 함께 픽업할 빵 · 디저트 (가격 × 개수)를 모두 더한다
+// 빵 · 디저트 : 메뉴마다 가격 × 개수를 모두 더한 값, 빵 사진
 function updateOrder() {
   let total = 0;
 
-  if (customPanel.classList.contains('active')) {
+  if (breadPanel.classList.contains('active')) {
+    breadInputs.forEach(function (input) {
+      const count = Number(input.value);
+      if (count >= 0 && count <= 10) {
+        total = total + Number(input.dataset.price) * count;
+      }
+    });
+    changeImage(breadPanel.dataset.img, breadPanel.dataset.alt);
+  } else if (customPanel.classList.contains('active')) {
     const size = customPanel.querySelector('input[name="size"]:checked');
     const shape = customPanel.querySelector('input[name="shape"]:checked');
     total = Number(size.dataset.price) + Number(shape.dataset.price);
@@ -68,13 +78,6 @@ function updateOrder() {
     total = Number(cake.dataset.price) * quantity;
     changeImage(cake.dataset.img, cake.dataset.alt);
   }
-
-  breadInputs.forEach(function (input) {
-    const count = Number(input.value);
-    if (count >= 0 && count <= 10) {
-      total = total + Number(input.dataset.price) * count;
-    }
-  });
 
   totalPrice.textContent = total.toLocaleString() + '원';
 }
@@ -214,17 +217,19 @@ function validateForm(event) {
     clearError(designInput);
   }
 
-  // 7. 수량 : 일반 케이크 칸에서는 1~10 사이의 정수여야 한다
+  // 7. 수량 : 조각 케이크 칸에서는 1~10 사이의 정수여야 한다
   const quantity = Number(quantityInput.value);
-  if (!customPanel.classList.contains('active') && (quantity < 1 || quantity > 10 || quantity % 1 !== 0)) {
+  const cakePanelOpen = !customPanel.classList.contains('active') && !breadPanel.classList.contains('active');
+  if (cakePanelOpen && (quantity < 1 || quantity > 10 || quantity % 1 !== 0)) {
     showError(quantityInput, '수량은 1개부터 10개까지 입력해 주세요.');
     isValid = false;
   } else {
     clearError(quantityInput);
   }
 
-  // 8. 빵 · 디저트 수량 : 0~10 사이의 정수여야 한다
+  // 8. 빵 · 디저트 칸 : 개수는 0~10 사이의 정수, 모두 합쳐 1개 이상 골라야 한다
   let breadValid = true;
+  let breadCount = 0;
   breadInputs.forEach(function (input) {
     const count = Number(input.value);
     if (count < 0 || count > 10 || count % 1 !== 0) {
@@ -232,14 +237,20 @@ function validateForm(event) {
       breadValid = false;
     } else {
       input.classList.remove('error');
+      breadCount = breadCount + count;
     }
   });
 
-  if (breadValid) {
-    breadError.textContent = '';
-  } else {
-    breadError.textContent = '빵 · 디저트 수량은 0개부터 10개까지 입력해 주세요.';
+  if (!breadPanel.classList.contains('active')) {
+    breadError.textContent = ''; // 빵 칸이 닫혀 있으면 검사하지 않는다
+  } else if (!breadValid) {
+    breadError.textContent = '빵 · 디저트 개수는 0개부터 10개까지 입력해 주세요.';
     isValid = false;
+  } else if (breadCount === 0) {
+    breadError.textContent = '빵이나 디저트를 1개 이상 골라 주세요.';
+    isValid = false;
+  } else {
+    breadError.textContent = '';
   }
 
   // 모두 통과하면 완료 모달을 띄우고 폼을 비운다
