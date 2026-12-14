@@ -36,8 +36,11 @@ const totalPrice = document.querySelector('.total-price');
 const contactImg = document.querySelector('.contact-img');
 const priceInputs = document.querySelectorAll('.order-panel input[type="radio"]');
 const quantityInput = document.querySelector('#quantity');
-const minusBtn = document.querySelector('.qty-minus');
-const plusBtn = document.querySelector('.qty-plus');
+const minusBtn = document.querySelector('.quantity-group .qty-minus');
+const plusBtn = document.querySelector('.quantity-group .qty-plus');
+const breadItems = document.querySelectorAll('.bread-item');
+const breadInputs = document.querySelectorAll('.bread-item input');
+const breadError = document.querySelector('.bread-error');
 
 // 사진 경로(data-img)로 왼쪽 사진을 바꾼다
 function changeImage(imgSrc, alt) {
@@ -47,6 +50,7 @@ function changeImage(imgSrc, alt) {
 
 // 일반 케이크 : 고른 케이크 가격 × 수량, 고른 케이크 사진
 // 주문제작 케이크 : 고른 크기 가격 + 모양 추가 금액, 주문제작 사진
+// 마지막에 함께 픽업할 빵 · 디저트 (가격 × 개수)를 모두 더한다
 function updateOrder() {
   let total = 0;
 
@@ -64,6 +68,13 @@ function updateOrder() {
     total = Number(cake.dataset.price) * quantity;
     changeImage(cake.dataset.img, cake.dataset.alt);
   }
+
+  breadInputs.forEach(function (input) {
+    const count = Number(input.value);
+    if (count >= 0 && count <= 10) {
+      total = total + Number(input.dataset.price) * count;
+    }
+  });
 
   totalPrice.textContent = total.toLocaleString() + '원';
 }
@@ -89,6 +100,30 @@ plusBtn.addEventListener('click', function () {
 
 // 숫자를 직접 입력해도 금액을 다시 계산한다
 quantityInput.addEventListener('input', updateOrder);
+
+// ===== 빵 · 디저트 수량 − / + 버튼 (0 ~ 10개) =====
+// 줄마다 자기 줄 안의 버튼과 숫자 칸만 찾아서 연결한다
+breadItems.forEach(function (item) {
+  const input = item.querySelector('input');
+  const minus = item.querySelector('.qty-minus');
+  const plus = item.querySelector('.qty-plus');
+
+  minus.addEventListener('click', function () {
+    if (Number(input.value) > 0) {
+      input.value = Number(input.value) - 1;
+      updateOrder();
+    }
+  });
+
+  plus.addEventListener('click', function () {
+    if (Number(input.value) < 10) {
+      input.value = Number(input.value) + 1;
+      updateOrder();
+    }
+  });
+
+  input.addEventListener('input', updateOrder);
+});
 
 // ===== 케이크 예약 폼 검증 =====
 const form = document.querySelector('.contact-form');
@@ -186,6 +221,25 @@ function validateForm(event) {
     isValid = false;
   } else {
     clearError(quantityInput);
+  }
+
+  // 8. 빵 · 디저트 수량 : 0~10 사이의 정수여야 한다
+  let breadValid = true;
+  breadInputs.forEach(function (input) {
+    const count = Number(input.value);
+    if (count < 0 || count > 10 || count % 1 !== 0) {
+      input.classList.add('error');
+      breadValid = false;
+    } else {
+      input.classList.remove('error');
+    }
+  });
+
+  if (breadValid) {
+    breadError.textContent = '';
+  } else {
+    breadError.textContent = '빵 · 디저트 수량은 0개부터 10개까지 입력해 주세요.';
+    isValid = false;
   }
 
   // 모두 통과하면 완료 모달을 띄우고 폼을 비운다
