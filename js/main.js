@@ -114,6 +114,9 @@ function showBakeTime(day, minutes) {
   // 빵마다 나오는 시각과 지금 시각을 비교한다
   bakeItems.forEach(function (item) {
     const bakeMinutes = Number(item.dataset.minutes);
+    if (minutes >= bakeMinutes) {
+      item.querySelector('.bake-badge').textContent = '나왔어요';
+    }
     if (minutes >= bakeMinutes && minutes < bakeMinutes + 60) {
       nowItem = item;
     }
@@ -141,6 +144,10 @@ function showBakeTime(day, minutes) {
 // 지금 시각으로 표시하고, 1분마다 다시 확인한다
 function updateBakeTime() {
   const now = new Date();
+  // 한 자리 숫자는 앞에 0을 붙인다 (9 → 09)
+  const hour = String(now.getHours()).padStart(2, '0');
+  const minute = String(now.getMinutes()).padStart(2, '0');
+  document.querySelector('.bake-clock').textContent = hour + ':' + minute;
   showBakeTime(now.getDay(), now.getHours() * 60 + now.getMinutes());
 }
 
