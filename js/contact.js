@@ -1,4 +1,4 @@
-// ===== 라이브러리 3 : Flatpickr (픽업 희망일 달력) =====
+// ===== 라이브러리 2 : Flatpickr (픽업 희망일 달력) =====
 const datePicker = flatpickr('#pickup-date', {
   locale: 'ko', // 한국어 달력
   dateFormat: 'Y-m-d', // 2026-12-24 형식

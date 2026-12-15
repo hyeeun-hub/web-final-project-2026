@@ -82,31 +82,72 @@ document.querySelector('.pick-label').textContent = dayNames[today] + '요일의
 document.querySelector('.pick-name').textContent = pick.name;
 document.querySelector('.pick-price').textContent = pick.price;
 
-// ===== 라이브러리 1 : Swiper (고객 후기 슬라이더) =====
-const reviewSwiper = new Swiper('.review-swiper', {
-  slidesPerView: 1, // 모바일·태블릿 : 한 번에 1개
-  spaceBetween: 24,
-  loop: true, // 마지막 후기 다음에 처음으로 돌아간다
-  autoplay: {
-    delay: 4000, // 4초마다 자동으로 넘어간다
-    disableOnInteraction: false
-  },
-  pagination: {
-    el: '.swiper-pagination',
-    clickable: true
-  },
-  navigation: {
-    nextEl: '.swiper-button-next',
-    prevEl: '.swiper-button-prev'
-  },
-  breakpoints: {
-    1024: {
-      slidesPerView: 2 // PC : 한 번에 2개
-    }
-  }
-});
+// ===== 빵 나오는 시간 : 지금 시각에 맞는 빵 표시하기 =====
+const bakeItems = document.querySelectorAll('.bake-item');
+const bakeStatus = document.querySelector('.bake-status');
 
-// ===== 라이브러리 2 : AOS (스크롤 등장 애니메이션) =====
+// day : 요일 번호 (0 일요일 ~ 6 토요일), minutes : 0시부터 센 분 (예: 09:30 = 570)
+function showBakeTime(day, minutes) {
+  let nowItem = null; // 나온 지 1시간이 안 된 빵
+  let nextItem = null; // 다음에 나올 빵
+
+  // 전에 붙인 표시를 모두 지운다
+  bakeItems.forEach(function (item) {
+    item.classList.remove('now', 'next');
+    item.querySelector('.bake-badge').textContent = '';
+  });
+
+  // 월요일은 휴무, 20:00(1200분)부터는 영업 종료
+  if (day === 1) {
+    bakeStatus.textContent = '오늘은 쉬는 날이에요. 화요일 08:00에 만나요.';
+    return;
+  }
+  if (minutes >= 1200) {
+    if (day === 0) {
+      bakeStatus.textContent = '오늘 영업이 끝났어요. 내일은 쉬고 화요일 08:00에 만나요.';
+    } else {
+      bakeStatus.textContent = '오늘 영업이 끝났어요. 내일 08:00에 만나요.';
+    }
+    return;
+  }
+
+  // 빵마다 나오는 시각과 지금 시각을 비교한다
+  bakeItems.forEach(function (item) {
+    const bakeMinutes = Number(item.dataset.minutes);
+    if (minutes >= bakeMinutes && minutes < bakeMinutes + 60) {
+      nowItem = item;
+    }
+    if (minutes < bakeMinutes && nextItem === null) {
+      nextItem = item;
+    }
+  });
+
+  if (nextItem) {
+    const nextTime = nextItem.querySelector('.bake-time').textContent;
+    const nextName = nextItem.querySelector('.bake-name').textContent;
+    nextItem.classList.add('next');
+    nextItem.querySelector('.bake-badge').textContent = '다음 차례';
+    bakeStatus.textContent = '다음 빵은 ' + nextTime + ', ' + nextName + '입니다.';
+  } else {
+    bakeStatus.textContent = '오늘 빵은 모두 나왔어요. 소진되면 일찍 마감합니다.';
+  }
+
+  if (nowItem) {
+    nowItem.classList.add('now');
+    nowItem.querySelector('.bake-badge').textContent = '지금 막 나왔어요';
+  }
+}
+
+// 지금 시각으로 표시하고, 1분마다 다시 확인한다
+function updateBakeTime() {
+  const now = new Date();
+  showBakeTime(now.getDay(), now.getHours() * 60 + now.getMinutes());
+}
+
+updateBakeTime();
+setInterval(updateBakeTime, 60000);
+
+// ===== 라이브러리 1 : AOS (스크롤 등장 애니메이션) =====
 AOS.init({
   duration: 800, // 0.8초 동안 나타난다
   once: true // 한 번 나타난 뒤에는 다시 숨기지 않는다
