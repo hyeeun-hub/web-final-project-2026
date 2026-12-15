@@ -93,7 +93,7 @@ function showBakeTime(day, minutes) {
 
   // 전에 붙인 표시를 모두 지운다
   bakeItems.forEach(function (item) {
-    item.classList.remove('done', 'now', 'next');
+    item.classList.remove('now', 'next');
     item.querySelector('.bake-badge').textContent = '';
   });
 
@@ -114,9 +114,6 @@ function showBakeTime(day, minutes) {
   // 빵마다 나오는 시각과 지금 시각을 비교한다
   bakeItems.forEach(function (item) {
     const bakeMinutes = Number(item.dataset.minutes);
-    if (minutes >= bakeMinutes) {
-      item.classList.add('done'); // 이미 나온 빵 : 김이 피어오르는 그림을 보여준다
-    }
     if (minutes >= bakeMinutes && minutes < bakeMinutes + 60) {
       nowItem = item;
     }
