@@ -32,7 +32,7 @@ orderTabs.forEach(function (tab, index) {
   });
 });
 
-// ===== 예상 금액 + 왼쪽 메뉴 포스터 =====
+// ===== 예상 금액 + 왼쪽 메뉴 사진 =====
 const totalPrice = document.querySelector('.total-price');
 const posterSets = document.querySelectorAll('.poster-set');
 const posterCakes = document.querySelectorAll('.poster-cake');
@@ -44,7 +44,7 @@ const breadItems = document.querySelectorAll('.bread-item');
 const breadInputs = document.querySelectorAll('.bread-item input');
 const breadError = document.querySelector('.bread-error');
 
-// 포스터 중 data-set 이름이 같은 것만 보여준다 (cake / custom / bread)
+// 사진 묶음 중 data-set 이름이 같은 것만 보여준다 (cake / custom / bread)
 function showPoster(name) {
   posterSets.forEach(function (set) {
     if (set.dataset.set === name) {
@@ -56,9 +56,9 @@ function showPoster(name) {
 }
 
 // 지금 열린 칸(탭)의 메뉴만 계산한다
-// 조각 케이크 : 고른 케이크 가격 × 수량, 케이크 포스터 (고른 케이크를 크게)
-// 주문제작 케이크 : 고른 크기 가격 + 모양 추가 금액, 주문제작 포스터
-// 빵 · 디저트 : 메뉴마다 가격 × 개수를 모두 더한 값, 빵 포스터
+// 조각 케이크 : 고른 케이크 가격 × 수량, 고른 케이크 사진
+// 주문제작 케이크 : 고른 크기 가격 + 모양 추가 금액, 주문제작 사진
+// 빵 · 디저트 : 메뉴마다 가격 × 개수를 모두 더한 값, 빵 사진
 function updateOrder() {
   let total = 0;
 
