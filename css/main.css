@@ -644,13 +644,76 @@
   scale: 1.08;
 }
 
-/* 글자가 없을 때도 자리를 비워 두어 시각 높이가 맞는다 */
+/* 김 그림 : 자리는 비워 두고, 나온 빵(done)에만 보인다 */
+.bake-steam {
+  display: block;
+  width: 48px;
+  height: 32px;
+  margin: 0 auto 8px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  opacity: 0;
+}
+
+.bake-item.done .bake-steam {
+  opacity: 0.45;
+}
+
+/* 세 줄기가 조금씩 다른 때에 피어오른다 */
+.bake-item.done .bake-steam path {
+  animation: steam 2.8s ease-in-out infinite;
+}
+
+.bake-item.done .bake-steam path:nth-child(2) {
+  animation-delay: -0.9s;
+}
+
+.bake-item.done .bake-steam path:nth-child(3) {
+  animation-delay: -1.8s;
+}
+
+.bake-item.now .bake-steam {
+  opacity: 0.9;
+}
+
+@keyframes steam {
+  0%,
+  100% {
+    opacity: 0.35;
+    translate: 0 2px;
+  }
+
+  50% {
+    opacity: 1;
+    translate: 0 -2px;
+  }
+}
+
+/* 안내 글자 : 카드 위쪽 끝에 걸친 알약 모양 (지금 나온 빵 · 다음 빵에만) */
 .bake-badge {
-  height: 28px;
-  margin-bottom: 8px;
+  position: absolute;
+  top: -15px;
+  left: 50%;
+  padding: 0 14px;
+  border-radius: 15px;
   font-size: 13px;
   font-weight: 600;
-  line-height: 28px;
+  line-height: 30px;
+  white-space: nowrap;
+  color: var(--btn-text);
+  background-color: var(--btn-bg);
+  transform: translateX(-50%);
+}
+
+.bake-badge:empty {
+  display: none;
+}
+
+.bake-item.now .bake-badge {
+  color: var(--poster-text);
+  background-color: var(--poster-bg);
 }
 
 .bake-time {
@@ -1161,7 +1224,7 @@
 
   .bake-list {
     grid-template-columns: repeat(2, 1fr);
-    gap: 14px;
+    gap: 30px 14px;
     padding-bottom: 0;
   }
 
@@ -1246,7 +1309,8 @@
 @media (prefers-reduced-motion: reduce) {
   .poster-item,
   .marquee-track,
-  .story-badge svg {
+  .story-badge svg,
+  .bake-item.done .bake-steam path {
     animation: none;
   }
 }
