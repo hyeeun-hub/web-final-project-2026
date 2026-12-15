@@ -554,44 +554,102 @@
   font-size: 17px;
 }
 
-/* ===== 섹션 5 : 고객 후기 ===== */
-.review {
+/* ===== 섹션 5 : 빵 나오는 시간 ===== */
+.bake {
   padding: 120px 0;
   background-color: var(--bg-sub);
 }
 
-/* Swiper 슬라이더 */
-.review-swiper {
-  --swiper-theme-color: var(--text);
-  --swiper-navigation-size: 22px;
-  padding-bottom: 56px;
-}
-
-.review-item {
-  height: auto;
-  padding: 36px 52px;
-  border-radius: 24px;
-  background-color: var(--card);
-}
-
-/* 따옴표 장식 */
-.review-item::before {
-  content: "“";
-  display: block;
-  height: 40px;
-  font-family: var(--font-serif);
-  font-size: 64px;
-  line-height: 1;
-}
-
-.review-text {
-  margin-bottom: 24px;
+/* 지금 상태 안내 (JS가 시각에 맞춰 글자를 바꾼다) */
+.bake-status {
+  margin-bottom: 48px;
   font-size: 18px;
-  line-height: 1.8;
-  letter-spacing: -0.3px;
+  color: var(--text-sub);
 }
 
-.review-name {
+/* 가로 시간표 : 5칸 */
+.bake-list {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  column-gap: 20px;
+}
+
+/* 사진 가운데를 지나는 가로선 */
+.bake-list::before {
+  content: "";
+  position: absolute;
+  top: 108px;
+  right: 10%;
+  left: 10%;
+  border-top: 2px dashed var(--text-sub);
+}
+
+.bake-item {
+  position: relative;
+  text-align: center;
+}
+
+/* 글자가 없을 때도 자리를 비워 두어 사진 높이가 맞는다 */
+.bake-badge {
+  height: 30px;
+  margin-bottom: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 30px;
+  color: var(--text-sub);
+}
+
+.bake-item img {
+  width: 140px;
+  height: 140px;
+  margin: 0 auto 20px;
+  padding: 20px;
+  border-radius: 50%;
+  object-fit: contain;
+  background-color: var(--card);
+  transition: background-color 0.3s, scale 0.3s;
+}
+
+.bake-time {
+  font-family: var(--font-serif);
+  font-size: 36px;
+  line-height: 1.2;
+}
+
+.bake-name {
+  margin: 6px 0;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.bake-desc {
+  font-size: 14px;
+  color: var(--text-sub);
+  word-break: keep-all;
+}
+
+/* 다음에 나올 빵 : 테두리만 */
+.bake-item.next img {
+  box-shadow: 0 0 0 2px var(--text-sub);
+}
+
+/* 지금 막 나온 빵 : 세이지색 원으로 크게 */
+.bake-item.now img {
+  background-color: var(--poster-bg);
+  scale: 1.08;
+}
+
+.bake-item.now .bake-badge {
+  display: inline-block;
+  padding: 0 14px;
+  border-radius: 15px;
+  color: var(--btn-text);
+  background-color: var(--btn-bg);
+}
+
+.bake-note {
+  margin-top: 48px;
   font-size: 14px;
   color: var(--text-sub);
 }
@@ -828,9 +886,23 @@
   .story,
   .menu,
   .pick,
-  .review,
+  .bake,
   .store {
     padding: 96px 0;
+  }
+
+  .bake-item img {
+    width: 112px;
+    height: 112px;
+    padding: 16px;
+  }
+
+  .bake-list::before {
+    top: 94px;
+  }
+
+  .bake-time {
+    font-size: 30px;
   }
 
   .story-title {
@@ -967,7 +1039,7 @@
   .story,
   .menu,
   .pick,
-  .review,
+  .bake,
   .store {
     padding: 72px 0;
   }
@@ -1035,18 +1107,63 @@
     padding: 16px 18px;
   }
 
-  .review-item {
-    padding: 28px 24px;
-  }
-
-  .review-text {
+  /* 시간표 : 가로 5칸 → 세로 목록 (왼쪽 사진, 오른쪽 글) */
+  .bake-status {
+    margin-bottom: 32px;
     font-size: 16px;
   }
 
-  /* 모바일에서는 화살표를 숨기고 손가락으로 넘긴다 */
-  .review-swiper .swiper-button-prev,
-  .review-swiper .swiper-button-next {
+  .bake-list {
+    grid-template-columns: 1fr;
+    row-gap: 28px;
+  }
+
+  .bake-list::before {
+    top: 44px;
+    bottom: 44px;
+    left: 44px;
+    right: auto;
+    border-top: 0;
+    border-left: 2px dashed var(--text-sub);
+  }
+
+  .bake-item {
+    min-height: 88px;
+    padding-left: 112px;
+    text-align: left;
+  }
+
+  .bake-item img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 88px;
+    height: 88px;
+    margin: 0;
+    padding: 12px;
+  }
+
+  .bake-badge {
+    height: 26px;
+    margin-bottom: 4px;
+    line-height: 26px;
+  }
+
+  .bake-badge:empty {
     display: none;
+  }
+
+  .bake-time {
+    font-size: 28px;
+  }
+
+  .bake-name {
+    margin: 2px 0;
+    font-size: 16px;
+  }
+
+  .bake-note {
+    margin-top: 32px;
   }
 
   .store-inner {
