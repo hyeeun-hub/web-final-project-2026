@@ -366,39 +366,36 @@
 .menu-list {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
+  gap: 40px 20px; /* 위아래 40px, 양옆 20px */
 }
 
 .menu-card {
   position: relative;
-  padding: 18px;
-  border: 1px solid var(--border);
-  background-color: var(--card);
-  transition: border-color 0.2s;
 }
 
-.menu-card:hover {
-  border-color: var(--text);
-}
-
-/* 번호와 화살표 버튼을 한 줄 양 끝에 배치 */
+/* 번호와 화살표 버튼 : 사진 위쪽 양 끝에 올린다 (사진 바탕이 늘 밝아서 다크 모드에서도 검정) */
 .menu-top {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  left: 14px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 14px;
 }
 
 .menu-num {
-  font-size: 13px;
-  color: var(--text-sub);
+  font-family: var(--font-display);
+  font-size: 15px;
+  color: #0d0e10;
 }
 
 .menu-more {
   width: 32px;
   height: 32px;
-  border: 1px solid var(--border);
+  border: 1px solid #0d0e10;
   font-size: 15px;
+  color: #0d0e10;
   transition: background-color 0.2s, color 0.2s;
 }
 
@@ -417,20 +414,18 @@
   background-color: var(--btn-bg);
 }
 
-/* 배경을 지운 메뉴 사진 : 잘리지 않게 전체를 보여주고, 옅은 배경 위에 올린다 */
+/* 회색 바탕에 합성한 메뉴 사진 : 칸에 꽉 채운다 */
 .menu-card img {
   width: 100%;
-  height: 240px;
-  margin-bottom: 18px;
-  padding: 20px;
-  object-fit: contain;
-  background-color: var(--bg);
+  aspect-ratio: 960 / 800;
+  margin-bottom: 14px;
+  object-fit: cover;
 }
 
 .menu-name {
-  font-size: 18px;
-  font-weight: 600;
-  letter-spacing: -0.3px;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.8px;
 }
 
 /* 카드에서는 설명을 숨기고, 모달에서만 보여준다 */
@@ -967,7 +962,6 @@
 
   .pick-word {
     font-size: 92px;
-    letter-spacing: -4px;
     letter-spacing: -3px;
   }
 
@@ -1123,7 +1117,6 @@
 
   .pick-word {
     font-size: 42px;
-    letter-spacing: -2px;
     letter-spacing: -1px;
   }
 
@@ -1199,7 +1192,6 @@
     padding: 28px 24px 26px;
   }
 
-  .store-card::before,
   .store-card::before {
     transform: rotate(-3deg);
   }
