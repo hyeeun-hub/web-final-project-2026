@@ -113,8 +113,24 @@
   scale: 1.1;
 }
 
+/* 주문제작 : 케이크 판이 큰 글자를 가리지 않게 글자를 올리고 판을 그 아래에 둔다 */
+.custom-set .set-script {
+  top: 22px;
+}
+
+.custom-set .set-word {
+  top: 52px;
+  font-size: 108px;
+}
+
+.custom-set .set-items {
+  bottom: 20px;
+}
+
 .custom-item {
-  height: 210px;
+  height: 196px;
+  border-radius: 12px;
+  transform: rotate(-3deg);
 }
 
 /* 빵 · 디저트 6개 : 살짝 겹쳐 놓고 높이를 엇갈리게 */
@@ -544,8 +560,21 @@ fieldset {
     height: 140px;
   }
 
+  .custom-set .set-script {
+    top: 18px;
+  }
+
+  .custom-set .set-word {
+    top: 42px;
+    font-size: 70px;
+  }
+
+  .custom-set .set-items {
+    bottom: 16px;
+  }
+
   .custom-item {
-    height: 155px;
+    height: 150px;
   }
 
   .bread-items img {
