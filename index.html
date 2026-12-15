@@ -9,11 +9,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&amp;family=Dancing+Script:wght@700&amp;family=Gowun+Batang:wght@700&amp;display=swap">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11.1.14/swiper-bundle.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css">
-  <link rel="stylesheet" href="css/reset.css?v=1214f">
-  <link rel="stylesheet" href="css/common.css?v=1214f">
-  <link rel="stylesheet" href="css/main.css?v=1214f">
+  <link rel="stylesheet" href="css/reset.css?v=1215b">
+  <link rel="stylesheet" href="css/common.css?v=1215b">
+  <link rel="stylesheet" href="css/main.css?v=1215b">
 </head>
 <body>
   <!-- 공통 헤더 -->
@@ -24,7 +23,7 @@
         <ul class="gnb-list">
           <li><a href="index.html#story">Our Story</a></li>
           <li><a href="index.html#menu">Menu</a></li>
-          <li><a href="index.html#review">Review</a></li>
+          <li><a href="index.html#bake">Bake Time</a></li>
           <li><a href="index.html#store">Visit</a></li>
           <li><a href="contact.html" class="gnb-contact">Order Cake</a></li>
         </ul>
@@ -248,39 +247,51 @@
       </div>
     </section>
 
-    <!-- 섹션 5 : 고객 후기 -->
-    <section class="review" id="review">
+    <!-- 섹션 5 : 빵 나오는 시간 (data-minutes : 0시부터 센 분, 08:00 = 480) -->
+    <section class="bake" id="bake">
       <div class="inner">
-        <p class="section-sub">Review</p>
-        <h2 class="section-title">다녀간 분들의 이야기</h2>
+        <p class="section-sub">Bake Time</p>
+        <h2 class="section-title">빵 나오는 시간</h2>
+        <p class="bake-status">매일 다섯 번, 갓 구운 빵이 나옵니다.</p>
 
-        <div class="swiper review-swiper" data-aos="fade-up">
-          <ul class="swiper-wrapper">
-            <li class="swiper-slide review-item">
-              <p class="review-text">아침마다 줄 서는 이유가 있었어요. 소금빵은 갓 나왔을 때 사야 해서 오픈 시간에 맞춰 꼭 사러 갑니다.</p>
-              <p class="review-name">애월 주민 김○○ 님</p>
-            </li>
-            <li class="swiper-slide review-item">
-              <p class="review-text">딸기 생크림 케이크는 한 조각만 사도 딸기가 정말 많이 들어 있어요. 달지 않아서 아이도 저도 좋아해요.</p>
-              <p class="review-name">케이크 예약 고객 이○○ 님</p>
-            </li>
-            <li class="swiper-slide review-item">
-              <p class="review-text">딸기 요거트 모찌는 한 입 베어 물면 딸기가 통째로 들어 있어요. 쫀득하고 상큼해서 매번 두 개씩 사요.</p>
-              <p class="review-name">근처 직장인 박○○ 님</p>
-            </li>
-            <li class="swiper-slide review-item">
-              <p class="review-text">남은 빵을 나눔 냉장고에 기부한다는 이야기를 듣고 더 자주 오게 됐어요. 빵도 맛있고 마음도 따뜻한 곳.</p>
-              <p class="review-name">단골 고객 최○○ 님</p>
-            </li>
-            <li class="swiper-slide review-item">
-              <p class="review-text">우유식빵은 아이가 그냥 뜯어 먹을 만큼 부드러워요. 토스트로 구우면 더 맛있습니다.</p>
-              <p class="review-name">세 아이 엄마 정○○ 님</p>
-            </li>
-          </ul>
-          <div class="swiper-pagination"></div>
-          <div class="swiper-button-prev"></div>
-          <div class="swiper-button-next"></div>
-        </div>
+        <ol class="bake-list" data-aos="fade-up">
+          <li class="bake-item" data-minutes="480">
+            <p class="bake-badge"></p>
+            <img src="images/menu/salt-bread.png" alt="노릇하게 구운 소금빵">
+            <p class="bake-time">08:00</p>
+            <h3 class="bake-name">소금빵</h3>
+            <p class="bake-desc">문 여는 시간에 맞춰 첫 판이 나와요.</p>
+          </li>
+          <li class="bake-item" data-minutes="570">
+            <p class="bake-badge"></p>
+            <img src="images/menu/milk-bread.png" alt="썰어 놓은 우유식빵">
+            <p class="bake-time">09:30</p>
+            <h3 class="bake-name">우유식빵</h3>
+            <p class="bake-desc">한 김 식혀 썰기 좋을 때 내놓아요.</p>
+          </li>
+          <li class="bake-item" data-minutes="660">
+            <p class="bake-badge"></p>
+            <img src="images/menu/cinnamon-roll.png" alt="하얀 아이싱을 올린 시나몬롤">
+            <p class="bake-time">11:00</p>
+            <h3 class="bake-name">시나몬롤</h3>
+            <p class="bake-desc">따뜻할 때 아이싱을 듬뿍 올려요.</p>
+          </li>
+          <li class="bake-item" data-minutes="780">
+            <p class="bake-badge"></p>
+            <img src="images/menu/brownie.png" alt="쌓아 올린 초코 브라우니">
+            <p class="bake-time">13:00</p>
+            <h3 class="bake-name">초코 브라우니</h3>
+            <p class="bake-desc">점심 먹고 커피와 먹기 좋아요.</p>
+          </li>
+          <li class="bake-item" data-minutes="900">
+            <p class="bake-badge"></p>
+            <img src="images/menu/salt-bread.png" alt="한 번 더 구운 소금빵">
+            <p class="bake-time">15:00</p>
+            <h3 class="bake-name">소금빵 한 번 더</h3>
+            <p class="bake-desc">아침에 놓친 분들을 위한 두 번째 판이에요.</p>
+          </li>
+        </ol>
+        <p class="bake-note">그날 반죽 상태에 따라 10분 정도 달라질 수 있어요.</p>
       </div>
     </section>
 
@@ -335,9 +346,8 @@
   </div>
 
 
-  <script src="https://cdn.jsdelivr.net/npm/swiper@11.1.14/swiper-bundle.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
-  <script src="js/common.js?v=1214f"></script>
-  <script src="js/main.js?v=1214f"></script>
+  <script src="js/common.js?v=1215b"></script>
+  <script src="js/main.js?v=1215b"></script>
 </body>
 </html>
