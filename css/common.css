@@ -10,7 +10,6 @@
   --text: #0d0e10; /* 기본 글자 : 거의 검정 */
   --text-sub: #5c6166; /* 보조 글자 : 회색 */
   --point: #0d0e10; /* 포인트 색 : 검정 */
-  --point-soft: rgba(13, 14, 16, 0.08);
   --btn-bg: #0d0e10; /* 기본 버튼 배경 */
   --btn-text: #ffffff; /* 기본 버튼 글자 */
   --border: #cdd1d5;
@@ -41,7 +40,6 @@ body.dark {
   --text: #f1f3f4;
   --text-sub: #9aa0a6;
   --point: #f1f3f4;
-  --point-soft: rgba(241, 243, 244, 0.12);
   --btn-bg: #f1f3f4;
   --btn-text: #0d0e10;
   --border: #33383d;
