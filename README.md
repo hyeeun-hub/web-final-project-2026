@@ -79,14 +79,14 @@
 <button type="button" class="dark-toggle" aria-label="다크모드 전환">🌙</button>
 ```
 
-두 페이지 모두 `js/common.js`를 불러오고, 이 파일에서 `querySelector`로 버튼을 찾아 **click 이벤트**에 `toggleDarkMode` 함수를 연결한다.
+두 페이지 모두 `<body>` 맨 아래에서 `js/common.js`를 불러온다. 이 파일에서 `querySelector('.dark-toggle')`로 버튼을 찾아 `darkToggle`에 담고, `addEventListener`로 **click 이벤트**에 `toggleDarkMode` 함수를 연결한다. 이벤트 대상 요소는 `button.dark-toggle`, 이벤트 종류는 `click`이다. 함수 이름 뒤에 괄호를 붙이지 않았기 때문에 바로 실행되지 않고, 버튼을 누를 때마다 실행된다.
 
 ```js
 const darkToggle = document.querySelector('.dark-toggle');
 darkToggle.addEventListener('click', toggleDarkMode);
 ```
 
-**② 함수 동작** : 버튼을 누르면 `toggleDarkMode` 함수가 실행된다.
+**② 함수 동작** : 버튼을 누르면 `toggleDarkMode` 함수가 실행된다. 이 함수는 먼저 `body`의 클래스를 바꾸고, 그다음 바뀐 상태에 맞춰 버튼의 아이콘과 설명을 바꾼다.
 
 ```js
 function toggleDarkMode() {
@@ -102,9 +102,14 @@ function toggleDarkMode() {
 }
 ```
 
-**③ 클래스 추가 · 제거** : `document.body.classList.toggle('dark')`는 `<body>`에 `dark` 클래스가 없으면 넣고, 있으면 뺀다. 그다음 `classList.contains('dark')`로 지금 다크모드인지 확인한다. 다크모드면 버튼 글자를 ☀️로, 아니면 🌙로 바꾼다. 버튼 설명(`aria-label`)도 함께 바꾼다.
+**③ 클래스 추가 · 제거** : `document.body.classList.toggle('dark')`는 `<body>`에 `dark` 클래스가 없으면 넣고, 있으면 뺀다. 그래서 같은 버튼으로 켜고 끌 수 있다.
 
-**④ CSS에서 색이 바뀌는 원리** : `css/common.css`의 `:root`에 라이트 모드 색을 CSS 변수로 정해 두었다. `body.dark` 선택자에서는 같은 이름의 변수 값을 어두운 색으로 다시 정의한다.
+- 처음 누르면 : `<body>` → `<body class="dark">` (다크모드)
+- 다시 누르면 : `dark`가 빠져 라이트모드로 돌아온다
+
+그다음 `classList.contains('dark')`로 `dark`가 들어 있는지 확인한다. 들어 있으면 버튼 글자를 ☀️로, 없으면 🌙로 바꾼다. 화면을 읽어 주는 프로그램을 위한 버튼 설명(`aria-label`)도 `setAttribute`로 함께 바꾼다.
+
+**④ CSS에서 색이 바뀌는 원리** : `css/common.css`의 `:root`에 라이트 모드 색을 CSS 변수로 정해 두었다. `body.dark` 선택자에서는 같은 이름의 변수 값을 어두운 색으로 다시 정의한다. 아래는 그중 일부이다.
 
 ```css
 :root {
@@ -128,34 +133,51 @@ body {
 }
 ```
 
-모든 요소가 색을 직접 쓰지 않고 `var(--bg)`, `var(--text)`처럼 변수를 쓴다. 그래서 JS가 `body`에 `dark` 클래스를 붙이면 `body.dark`의 변수 값이 적용되고, 페이지 전체 색이 한 번에 바뀐다. 히어로 포스터 색(`--poster-bg` 등)도 같은 방식으로 바뀐다. `transition` 때문에 0.3초 동안 부드럽게 바뀐다.
+JS는 색을 직접 바꾸지 않고 `body`에 `dark` 클래스만 붙인다. 그러면 CSS의 `body.dark` 선택자가 적용되어 `--bg`, `--text` 같은 변수 값이 어두운 색으로 바뀐다. 배경, 글자, 카드, 버튼은 색을 `var(--bg)`, `var(--text)`처럼 변수로 쓰고 있어서, 변수 값만 바뀌어도 페이지 전체 색이 한 번에 바뀐다. 예를 들어 `body`의 배경은 `#f4f5f6`에서 `#0d0e10`으로, 글자는 `#0d0e10`에서 `#f1f3f4`로 바뀐다. `body`에 준 `transition` 때문에 배경색과 글자색은 0.3초 동안 부드럽게 바뀐다.
+
+밝은 회색 사진 위에 올린 글자(메뉴 카드 번호 `.menu-num`, 예약 페이지 사진 위 영어 글자 `.set-word`)는 다크모드에서도 사진이 그대로 밝기 때문에 변수를 쓰지 않고 검정(`#0d0e10`)으로 고정했다.
 
 **정리** : `.dark-toggle` 클릭 → `toggleDarkMode()` 실행 → `body`에 `dark` 클래스 추가 · 제거 → `body.dark`의 CSS 변수 값 적용 → 화면 전체 색 전환
 
 ### 문항 2. 반응형 영역 : 시그니처 메뉴 섹션 (`index.html` `#menu`)
 
-**HTML 구조**
+메뉴 카드 9개가 화면 너비에 따라 한 줄에 3개 → 2개 → 1개로 바뀌는 영역이다.
+
+**HTML 구조** : 카드 하나의 안쪽까지 펼친 모습이고, 긴 내용은 `...`으로 줄였다.
 
 ```html
 <section class="menu" id="menu">
   <div class="inner">
-    <div class="menu-head"> ... </div>
-    <div class="menu-tabs"> 종류별 탭 버튼 4개 </div>
+    <div class="menu-head">
+      <p class="section-sub">Signature Menu</p>
+      <h2 class="section-title">오늘의 오븐 시그니처</h2>
+    </div>
+    <div class="menu-tabs"> ... </div>
     <ul class="menu-list">
-      <li class="menu-card" data-category="bread"> 번호, 사진, 이름, 가격 </li>
-      ... (카드 9개)
+      <li class="menu-card" data-category="bread" data-aos="fade-up">
+        <div class="menu-top"> ... </div>
+        <img src="images/menu/photo/milk-bread.jpg" alt="가지런히 썰어 놓은 하얀 식빵">
+        <h3 class="menu-name">우유식빵</h3>
+        <p class="menu-desc"> ... </p>
+        <p class="menu-price">6,500원</p>
+      </li>
+      ...
     </ul>
   </div>
 </section>
 ```
 
-`ul.menu-list`가 카드 9개(`li.menu-card`)를 담고, 이 목록에 CSS Grid를 적용해 카드를 바둑판처럼 놓는다.
+- `section.menu` : 메뉴 섹션 전체. 위아래 여백(`padding`)이 화면마다 바뀐다
+- `h2.section-title` : 섹션 제목. 글자 크기가 화면마다 바뀐다
+- `ul.menu-list` : 카드 9개를 담는 목록. CSS Grid를 적용한 부분이고, 열 수가 화면마다 바뀐다
+- `li.menu-card` : 카드 하나. 번호와 화살표 버튼(`.menu-top`), 사진, 이름, 가격이 들어 있다
 
 **기본 (PC, 1025px 이상)** : `css/main.css`
 
 ```css
 .menu {
   padding: 100px 0 120px;
+  background-color: var(--bg-sub);
 }
 
 .menu-list {
@@ -165,34 +187,63 @@ body {
 }
 ```
 
-**태블릿 : `@media (max-width: 1024px)`**
+**태블릿 : `@media (max-width: 1024px)`** : `css/main.css`
 
 ```css
-.menu {
-  padding: 96px 0;
-}
+@media (max-width: 1024px) {
+  .story,
+  .menu,
+  .pick,
+  .bake,
+  .store {
+    padding: 96px 0;
+  }
 
-.menu-list {
-  grid-template-columns: repeat(2, 1fr);
+  .menu-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 ```
 
-**모바일 : `@media (max-width: 767px)`**
+**모바일 : `@media (max-width: 767px)`** : `css/main.css`
 
 ```css
-.menu {
-  padding: 72px 0;
-}
+@media (max-width: 767px) {
+  .story,
+  .menu,
+  .pick,
+  .bake,
+  .store {
+    padding: 72px 0;
+  }
 
-.menu-list {
-  grid-template-columns: 1fr;
+  .menu-list {
+    grid-template-columns: 1fr;
+  }
 }
 ```
 
-| 화면 | 미디어쿼리 조건 | `grid-template-columns` | `.menu`의 `padding` | 화면 변화 |
-|---|---|---|---|---|
-| PC | 조건 없음 (기본) | `repeat(3, 1fr)` | `100px 0 120px` | 카드가 한 줄에 3개씩, 3줄로 놓인다 |
-| 태블릿 | `max-width: 1024px` | `repeat(2, 1fr)` | `96px 0` | 화면이 좁아져 한 줄에 2개씩 놓인다. 카드 하나의 너비가 넓어져 사진이 작게 찌그러지지 않는다 |
-| 모바일 | `max-width: 767px` | `1fr` | `72px 0` | 카드가 한 줄에 1개씩 세로로 쌓인다. 위아래 여백도 줄여 작은 화면에서 스크롤 길이를 줄인다 |
+`padding`은 다른 섹션과 같은 값이라 선택자를 쉼표로 묶어 한 번에 썼다. 제목(`.section-title`)과 양옆 여백(`.inner`)은 두 페이지가 같이 쓰는 스타일이라 `css/common.css`의 같은 조건 미디어쿼리에서 바꾼다.
 
-`1fr`은 남은 공간을 1칸씩 똑같이 나눈다는 뜻이다. 그래서 열 수만 3 → 2 → 1로 바꾸면 카드 너비가 화면에 맞게 자동으로 늘어나고 줄어든다. 카드 사이 간격은 `gap: 40px 20px`(위아래 40px, 양옆 20px)를 모든 화면에서 그대로 쓴다.
+**속성별로 바뀌는 값**
+
+| 선택자 · 속성 | PC (1025px 이상) | 태블릿 (768 ~ 1024px) | 모바일 (767px 이하) |
+|---|---|---|---|
+| `.menu-list` `grid-template-columns` | `repeat(3, 1fr)` | `repeat(2, 1fr)` | `1fr` |
+| `.menu` `padding` | `100px 0 120px` | `96px 0` | `72px 0` |
+| `.section-title` `font-size` | `52px` | `42px` | `34px` |
+| `.inner` `padding` | `0 24px` | `0 24px` (그대로) | `0 16px` |
+
+**화면이 달라지는 모습과 이유**
+
+- **`grid-template-columns`** : 한 줄에 놓이는 카드 수를 정한다. `1fr`은 남은 공간을 똑같이 나눈 1칸이라서, 열 수만 바꾸면 카드 너비는 화면에 맞게 저절로 정해진다.
+  - PC : 카드가 한 줄에 3개씩 3줄로 놓인다.
+  - 태블릿 : 한 줄에 2개씩 5줄로 놓인다. 화면 너비가 768px일 때 3열을 그대로 두면 카드 하나가 약 227px로 좁아지는데, 2열로 바꾸면 350px이 되어 사진과 글자가 잘 보인다.
+  - 모바일 : 한 줄에 1개씩 9줄로 쌓인다. 화면 너비가 375px일 때 카드 하나가 343px로 화면을 거의 꽉 채운다.
+- **`.menu`의 `padding`** : 섹션 위아래 여백이다. 작은 화면에서는 여백이 너무 넓어 보이고 스크롤이 길어져서 조금씩 줄였다.
+- **`.section-title`의 `font-size`** : 제목이 좁은 화면에서 너무 크거나 줄이 바뀌지 않게 줄였다.
+- **`.inner`의 `padding`** : 모바일에서는 양옆 여백을 24px에서 16px로 줄여 카드가 쓸 수 있는 너비를 넓혔다.
+
+카드 사이 간격 `gap: 40px 20px`(위아래 40px, 양옆 20px)는 미디어쿼리에서 바꾸지 않아 모든 화면에서 같다. 모바일은 열이 1개라 위아래 40px만 보인다.
+
+**정리** : 화면 너비가 1024px 이하, 767px 이하가 될 때마다 미디어쿼리가 적용되고 → `.menu-list`의 열 수가 3 → 2 → 1로 줄고 → 카드가 화면에 맞는 크기로 다시 놓인다
