@@ -154,7 +154,7 @@ JS는 색을 직접 바꾸지 않고 `body`에 `dark` 클래스만 붙인다. �
     </div>
     <div class="menu-tabs"> ... </div>
     <ul class="menu-list">
-      <li class="menu-card" data-category="bread" data-aos="fade-up">
+      <li class="menu-card bread" data-aos="fade-up">
         <div class="menu-top"> ... </div>
         <img src="images/menu/photo/milk-bread.jpg" alt="가지런히 썰어 놓은 하얀 식빵">
         <h3 class="menu-name">우유식빵</h3>

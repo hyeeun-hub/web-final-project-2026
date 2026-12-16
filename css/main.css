@@ -433,11 +433,6 @@
 }
 
 /* 맛 · 종류별 가격 목록 (소금빵 · 모찌 · 생크림 카드) */
-/* 맛별 사진은 카드에서는 숨기고 모달에서만 보여준다 */
-.menu-card .menu-options img {
-  display: none;
-}
-
 .menu-options li {
   font-size: 15px;
   line-height: 1.8;
