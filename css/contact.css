@@ -414,6 +414,44 @@ fieldset {
   margin-top: 12px;
 }
 
+/* ===== 달력 (Flatpickr) : 다크 모드에서는 달력도 어두운 색으로 ===== */
+body.dark .flatpickr-calendar {
+  background-color: var(--card);
+  box-shadow: 0 0 0 1px var(--border);
+}
+
+body.dark .flatpickr-calendar::before,
+body.dark .flatpickr-calendar::after {
+  border-bottom-color: var(--card);
+}
+
+body.dark .flatpickr-current-month,
+body.dark .flatpickr-current-month .flatpickr-monthDropdown-months,
+body.dark .flatpickr-current-month input.cur-year,
+body.dark span.flatpickr-weekday,
+body.dark .flatpickr-day {
+  color: var(--text);
+}
+
+body.dark .flatpickr-current-month .flatpickr-monthDropdown-months {
+  background-color: var(--card);
+}
+
+body.dark .flatpickr-months .flatpickr-next-month,
+body.dark .flatpickr-months .flatpickr-prev-month {
+  fill: var(--text);
+}
+
+/* 고를 수 없는 날짜는 흐리게 */
+body.dark .flatpickr-day.flatpickr-disabled {
+  color: var(--border);
+}
+
+body.dark .flatpickr-day:not(.flatpickr-disabled, .selected):hover {
+  border-color: var(--border);
+  background-color: var(--border);
+}
+
 /* ===== 반응형 : 태블릿 (1024px 이하) ===== */
 @media (max-width: 1024px) {
   .contact-inner {
