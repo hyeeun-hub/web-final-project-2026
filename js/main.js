@@ -5,12 +5,11 @@ const modalTitle = menuModal.querySelector('.modal-title');
 const modalDesc = menuModal.querySelector('.modal-desc');
 const modalPrice = menuModal.querySelector('.modal-price');
 const modalOptions = menuModal.querySelector('.modal-options');
-const moreBtns = document.querySelectorAll('.menu-more');
+const menuCards = document.querySelectorAll('.menu-card');
 
-// '자세히 보기' 버튼을 누르면, 그 버튼이 들어 있는 카드의 내용을 모달에 채우고 연다
-moreBtns.forEach(function (btn) {
-  btn.addEventListener('click', function () {
-    const card = btn.closest('.menu-card');
+// 카드 어디를 눌러도 그 카드의 내용을 모달에 채우고 연다 (안에 있는 화살표 버튼을 눌러도 같이 실행된다)
+menuCards.forEach(function (card) {
+  card.addEventListener('click', function () {
     const cardImg = card.querySelector('img');
 
     modalImg.src = cardImg.src;
@@ -36,7 +35,6 @@ moreBtns.forEach(function (btn) {
 
 // ===== 메뉴 종류별 탭 =====
 const menuTabs = document.querySelectorAll('.menu-tab');
-const menuCards = document.querySelectorAll('.menu-card');
 
 // 탭을 누르면 그 탭의 종류(data-category)와 같은 카드만 보여주고 나머지는 숨긴다
 menuTabs.forEach(function (tab) {
