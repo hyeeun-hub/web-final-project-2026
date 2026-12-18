@@ -1,0 +1,515 @@
+/* ===== 문의하기 (픽업 예약) ===== */
+.contact {
+  padding: 64px 0 120px;
+}
+
+/* 왼쪽 사진 + 오른쪽 폼 2단 배치 */
+.contact-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 72px;
+  align-items: start;
+}
+
+/* 폼이 길어서, 스크롤해도 왼쪽 안내가 화면에 붙어 따라오게 한다 */
+.contact-intro {
+  position: sticky;
+  top: 100px;
+}
+
+.contact-title {
+  margin-bottom: 24px;
+}
+
+/* 메뉴 사진 : 테두리와 그림자 없이 사진만 */
+.contact-poster {
+  position: relative;
+  margin-bottom: 20px;
+  overflow: hidden;
+  aspect-ratio: 1240 / 960; /* 사진과 같은 비율 */
+  background-color: var(--bg-sub);
+}
+
+/* 탭마다 한 묶음씩 : show 클래스가 붙은 묶음만 보인다 */
+.poster-set {
+  display: none;
+}
+
+.poster-set.show {
+  display: block;
+}
+
+.poster-set img {
+  display: block;
+  width: 100%;
+}
+
+/* 조각 케이크 : 고른 케이크 사진만 보인다 */
+.poster-set .poster-cake {
+  display: none;
+}
+
+.poster-set .poster-cake.pick {
+  display: block;
+}
+
+/* 사진 위쪽 빈자리에 올린 큰 영어 글자 */
+.set-word {
+  position: absolute;
+  top: 24px;
+  left: 24px;
+  font-family: var(--font-display);
+  font-size: 92px;
+  line-height: 1;
+  letter-spacing: -5px;
+  color: #0d0e10; /* 사진 배경이 늘 밝은 회색이라 다크 모드에서도 검정 */
+}
+
+.contact-text {
+  margin-bottom: 16px;
+  font-weight: 600;
+}
+
+.contact-notice li {
+  padding: 10px 0;
+  border-top: 1px solid var(--border);
+  font-size: 14px;
+  color: var(--text-sub);
+}
+
+.contact-notice strong {
+  color: var(--text);
+}
+
+/* ===== 폼 ===== */
+.contact-form {
+  padding-top: 8px;
+}
+
+/* 단계 묶음 (1 케이크 / 2 픽업 / 3 주문자 정보) */
+.form-section {
+  margin-bottom: 40px;
+  padding-top: 18px;
+  border-top: 2px solid var(--text);
+}
+
+.form-step {
+  margin-bottom: 24px;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.8px;
+}
+
+/* 단계 번호 */
+.step-num {
+  margin-right: 12px;
+  font-family: var(--font-display);
+}
+
+.form-group {
+  margin-bottom: 22px;
+}
+
+fieldset {
+  min-width: 0;
+  border: 0;
+}
+
+.form-group label,
+.contact-form legend {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.required {
+  color: #ef4444;
+}
+
+.form-group input,
+.form-group textarea,
+.quantity-input {
+  display: block;
+  width: 100%;
+  padding: 12px 0;
+  border: 0;
+  border-bottom: 1px solid var(--text-sub);
+  border-radius: 0;
+  font-size: 17px;
+  background-color: transparent;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.quantity-input:focus {
+  border-color: var(--point);
+  outline: none;
+  box-shadow: 0 1px 0 var(--point); /* 선택된 칸은 아래 선이 두꺼워진다 */
+}
+
+.form-group textarea {
+  resize: vertical;
+}
+
+/* 에러가 난 입력칸 · 선택 목록 */
+.form-group input.error,
+.quantity-input.error {
+  border-color: #ef4444;
+}
+
+.option-list.error .option span {
+  box-shadow: 0 0 0 1px #ef4444;
+}
+
+.error-msg {
+  margin-top: 6px;
+  font-size: 14px;
+  color: #ef4444;
+}
+
+/* 수량 : − 버튼 + 숫자 칸 + + 버튼 */
+.quantity-group {
+  margin-top: 20px;
+  margin-bottom: 0;
+}
+
+.qty-btn {
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--border);
+  font-size: 22px;
+  color: var(--text);
+  background-color: transparent;
+  vertical-align: middle;
+  cursor: pointer;
+}
+
+.qty-btn:hover {
+  border-color: var(--point);
+}
+
+.contact-form .quantity-input {
+  display: inline-block;
+  width: 72px;
+  margin: 0 6px;
+  padding: 12px 8px;
+  text-align: center;
+  vertical-align: middle;
+  -moz-appearance: textfield; /* 숫자 칸 옆 화살표 숨기기 */
+  appearance: textfield;
+}
+
+.quantity-input::-webkit-inner-spin-button,
+.quantity-input::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* ===== 빵 · 디저트 칸 ===== */
+.bread-help {
+  margin-top: 0;
+  margin-bottom: 18px;
+}
+
+.bread-group {
+  margin-bottom: 20px;
+}
+
+/* 한 줄 : 왼쪽 메뉴 이름 · 가격, 오른쪽 수량 */
+.bread-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.bread-item:last-child {
+  border-bottom: 0;
+}
+
+.contact-form .bread-item label {
+  margin-bottom: 0;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.bread-item small {
+  display: block;
+  font-size: 13px;
+  color: var(--text-sub);
+}
+
+/* 빵 수량은 케이크 수량보다 작게 */
+.bread-qty .qty-btn {
+  width: 36px;
+  height: 38px;
+  font-size: 18px;
+}
+
+.contact-form .bread-qty .quantity-input {
+  width: 52px;
+  margin: 0 4px;
+  padding: 8px 4px;
+  font-size: 15px;
+}
+
+/* 입력칸 아래 작은 도움말 */
+.form-help {
+  margin-top: 6px;
+  font-size: 13px;
+  color: var(--text-sub);
+}
+
+/* 디자인 시안 파일 선택 버튼 */
+.form-group input[type="file"] {
+  padding: 10px 0;
+  font-size: 14px;
+}
+
+.form-group input[type="file"]::file-selector-button {
+  margin-right: 12px;
+  padding: 6px 14px;
+  border: 0;
+  font-family: inherit;
+  font-weight: 600;
+  color: var(--btn-text);
+  background-color: var(--btn-bg);
+  cursor: pointer;
+}
+
+/* ===== 예약 종류 탭 ===== */
+.order-tabs {
+  display: flex;
+  margin-bottom: 28px;
+  border-bottom: 1px solid var(--border);
+}
+
+.order-tab {
+  margin-right: 28px;
+  margin-bottom: -1px; /* 아래 선 위에 겹치게 */
+  padding: 10px 0 12px;
+  border-bottom: 3px solid transparent;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text-sub);
+  transition: color 0.2s;
+}
+
+.order-tab:hover {
+  color: var(--text);
+}
+
+.order-tab.active {
+  border-bottom-color: var(--text);
+  color: var(--text);
+}
+
+/* 선택한 탭의 칸만 보이게 한다 */
+.order-panel {
+  display: none;
+  margin-bottom: 22px;
+}
+
+.order-panel.active {
+  display: block;
+}
+
+/* ===== 선택 카드 (케이크 · 크기 · 모양 · 시간) ===== */
+.option-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px; /* 칸 사이를 선 하나로 붙인다 */
+  padding: 1px;
+}
+
+.option-list-4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.time-list {
+  grid-template-columns: repeat(5, 1fr);
+}
+
+.option {
+  position: relative;
+  cursor: pointer;
+}
+
+.contact-form .option {
+  margin-bottom: 0; /* label 공통 여백을 없애 칸끼리 붙인다 */
+}
+
+/* 동그란 라디오 버튼은 숨기고, 옆의 카드 모양으로 선택 상태를 보여준다 */
+.option input {
+  position: absolute;
+  opacity: 0;
+}
+
+.option span {
+  display: block;
+  height: 100%;
+  padding: 14px 12px;
+  font-weight: 600;
+  word-break: keep-all; /* 단어 중간에서 줄이 바뀌지 않게 */
+  background-color: var(--bg);
+  box-shadow: 0 0 0 1px var(--border);
+  transition: color 0.2s, background-color 0.2s;
+}
+
+.option small {
+  display: block;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--text-sub);
+}
+
+.option:hover span {
+  background-color: var(--bg-sub);
+}
+
+/* 고른 칸 : 검정으로 채운다 */
+.option input:checked + span,
+.option input:checked + span small {
+  color: var(--btn-text);
+  background-color: var(--btn-bg);
+}
+
+/* 키보드로 이동할 때 보이는 테두리 */
+.option input:focus-visible + span {
+  position: relative;
+  z-index: 1;
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+
+/* 예상 금액 */
+.order-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 20px;
+  padding-top: 18px;
+  border-top: 2px solid var(--text);
+  font-weight: 700;
+}
+
+.total-price {
+  font-family: var(--font-display);
+  font-size: 44px;
+  line-height: 1.1;
+  letter-spacing: -2px;
+}
+
+.submit-btn {
+  width: 100%;
+  padding: 20px 28px;
+  font-size: 18px;
+}
+
+/* ===== 예약 완료 모달 ===== */
+.modal-ok {
+  margin-top: 12px;
+}
+
+/* ===== 달력 (Flatpickr) : 다크 모드에서는 달력도 어두운 색으로 ===== */
+body.dark .flatpickr-calendar {
+  background-color: var(--card);
+  box-shadow: 0 0 0 1px var(--border);
+}
+
+body.dark .flatpickr-calendar::before,
+body.dark .flatpickr-calendar::after {
+  border-bottom-color: var(--card);
+}
+
+body.dark .flatpickr-current-month,
+body.dark .flatpickr-current-month .flatpickr-monthDropdown-months,
+body.dark .flatpickr-current-month input.cur-year,
+body.dark span.flatpickr-weekday,
+body.dark .flatpickr-day {
+  color: var(--text);
+}
+
+body.dark .flatpickr-current-month .flatpickr-monthDropdown-months {
+  background-color: var(--card);
+}
+
+body.dark .flatpickr-months .flatpickr-next-month,
+body.dark .flatpickr-months .flatpickr-prev-month {
+  fill: var(--text);
+}
+
+/* 고를 수 없는 날짜는 흐리게 */
+body.dark .flatpickr-day.flatpickr-disabled {
+  color: var(--border);
+}
+
+body.dark .flatpickr-day:not(.flatpickr-disabled, .selected):hover {
+  border-color: var(--border);
+  background-color: var(--border);
+}
+
+/* ===== 반응형 : 태블릿 (1024px 이하) ===== */
+@media (max-width: 1024px) {
+  .contact-inner {
+    column-gap: 40px;
+  }
+
+  .set-word {
+    top: 16px;
+    left: 16px;
+    font-size: 60px;
+    letter-spacing: -3px;
+  }
+
+  .order-tab {
+    margin-right: 18px;
+    font-size: 15px;
+  }
+}
+
+/* ===== 반응형 : 모바일 (767px 이하) ===== */
+@media (max-width: 767px) {
+  .contact {
+    padding: 40px 0 80px;
+  }
+
+  /* 2단 → 1단 (안내가 위, 폼이 아래) */
+  .contact-inner {
+    grid-template-columns: 1fr;
+    row-gap: 40px;
+  }
+
+  .contact-intro {
+    position: static;
+  }
+
+  .set-word {
+    font-size: 58px;
+  }
+
+  /* 케이크 · 크기 칸 3열 → 1열, 모양 칸 4열 → 2열, 시간 버튼 5열 → 3열 */
+  .cake-list,
+  .size-list {
+    grid-template-columns: 1fr;
+  }
+
+  .option-list-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .time-list {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .option span {
+    font-size: 15px;
+  }
+
+  .total-price {
+    font-size: 36px;
+  }
+}
